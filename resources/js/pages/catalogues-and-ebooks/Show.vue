@@ -2,13 +2,20 @@
 import GallerySlider from '@/components/page-components/GallerySlider.vue';
 import { countries } from '@/data/countries';
 import { industries } from '@/data/industries';
-import { Head, useForm } from '@inertiajs/vue3';
-import { onMounted, onUnmounted, ref } from 'vue';
+import { Link, useForm } from '@inertiajs/vue3';
+import PageSeoHead from '@/components/PageSeoHead.vue';
+import { computed, onMounted, onUnmounted, ref } from 'vue';
 
 const props = defineProps<{
     catalogue: any;
     pageTitle: string;
 }>();
+
+const catalogueDescription = computed(() => String(props.catalogue.description ?? props.pageTitle)
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 160));
 
 const clientType = ref('professional');
 const isExpanded = ref(false);
@@ -34,9 +41,25 @@ const checkIsDesktop = () => {
     isDesktop.value = window.innerWidth >= 1024;
 };
 
+const resetFormValues = () => {
+    form.first_name = '';
+    form.last_name = '';
+    form.email = '';
+    form.phone = '';
+    form.country = '';
+    form.industry = '';
+    form.company = '';
+    form.website = '';
+    form.privacy_policy = true;
+    form.type = clientType.value;
+    form.interest_in = props.catalogue.slug;
+    form.interest_in_name = props.catalogue.title;
+    form.form_type = 'Ebooks';
+};
+
 const collapseForm = () => {
     isExpanded.value = false;
-    form.reset();
+    resetFormValues();
 };
 
 const handleEmailInput = () => {
@@ -53,7 +76,7 @@ const submit = () => {
     form.post('/downloads/general-download', {
         preserveScroll: true,
         onSuccess: () => {
-            form.reset();
+            resetFormValues();
 
             alert('Success! Your download should start shortly.');
         },
@@ -93,7 +116,11 @@ const inputClass = "w-full bg-[#eeeeee] border border-[#333333] text-gray-500 pl
 
 <template>
 
-    <Head :title="pageTitle" />
+    <PageSeoHead
+        :title="pageTitle"
+        :description="catalogueDescription"
+        :image="`/images/catalogues-and-ebooks/${props.catalogue.slug}/thumbnail.webp`"
+    />
 
     <div class="bg-[#eeeeee] text-white">
 
@@ -105,7 +132,7 @@ const inputClass = "w-full bg-[#eeeeee] border border-[#333333] text-gray-500 pl
 
                     <div class="lg:col-span-8 flex  h-full">
                         <div class="relative w-full max-w-full">
-                            <img :src="`/images/catalogues-and-ebooks/${catalogue.slug}/thumbnail.jpg`"
+                            <img :src="`/images/catalogues-and-ebooks/${catalogue.slug}/thumbnail.webp`"
                                 :alt="catalogue.title" class="w-auto h-auto" />
                         </div>
                     </div>
@@ -228,8 +255,8 @@ const inputClass = "w-full bg-[#eeeeee] border border-[#333333] text-gray-500 pl
 
                             <div class="mb-5">
                                 <p class="text-[8px] text-gray-500 leading-tight uppercase">
-                                    By clicking request you confirm that you have read and accepted our <a href="#"
-                                        class="underline hover:text-[#bca479]">Privacy Policy</a>.
+                                    By clicking request you confirm that you have read and accepted our <Link href="/privacy-policy"
+                                        class="underline hover:text-[#bca479]">Privacy Policy</Link>.
                                 </p>
                             </div>
 

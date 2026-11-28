@@ -7,11 +7,13 @@ use App\Http\Controllers\PageController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProjectsController;
 use App\Http\Controllers\ShowroomController;
+use App\Http\Controllers\SeoController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use Laravel\Fortify\Features;
 
 Route::get('/', [PageController::class, 'index'])->name('home');
+Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
 
 Route::get('/all-products', [ProductController::class, 'allProducts'])->name('products.index');
 
@@ -29,6 +31,8 @@ Route::get('/interior-design-service', [PageController::class, 'interiorDesignSe
 
 Route::get('/customer-service', [PageController::class, 'customerService'])->name('customer-service');
 
+Route::get('/privacy-policy', [PageController::class, 'privacyPolicy'])->name('privacy-policy');
+
 Route::prefix('brands')->name('brands.')->group(function () {
 
     Route::get('/', [BrandController::class, 'index'])->name('index');
@@ -43,14 +47,14 @@ Route::prefix('showrooms')->name('showrooms.')->group(function () {
     Route::get('/{slug}', [ShowroomController::class, 'show'])->name('show');
 });
 
-Route::prefix('catalogues-and-ebooks')->name('catalogues-and-ebooks')->group(function () {
+Route::prefix('catalogues-and-ebooks')->name('catalogues-and-ebooks.')->group(function () {
 
     Route::get('/', [CatalogueAndEbooksController::class, 'index'])->name('index');
 
     Route::get('/{slug}', [CatalogueAndEbooksController::class, 'show'])->name('show');
 });
 
-Route::prefix('projects-houses')->name('projects-houses')->group(function () {
+Route::prefix('projects-houses')->name('projects-houses.')->group(function () {
 
     Route::get('/', [ProjectsController::class, 'index'])->name('index');
 
@@ -61,8 +65,10 @@ Route::get('/thank-you-page', function () {
     return Inertia::render('ThankYou');
 })->name('thank-you-page');
 
-Route::prefix('downloads')->name('downloads')->group(function () {
-    Route::post('/general-download', [FormController::class, 'generalDownload'])->name('general');
+Route::prefix('downloads')->name('downloads.')->group(function () {
+    Route::post('/general-download', [FormController::class, 'generalDownload'])
+        ->middleware('throttle:5,1')
+        ->name('general');
 });
 
 Route::get('dashboard', function () {

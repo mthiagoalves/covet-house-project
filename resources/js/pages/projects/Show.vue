@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Head } from '@inertiajs/vue3';
+import PageSeoHead from '@/components/PageSeoHead.vue';
 import { computed, ref } from 'vue';
 import { Download } from 'lucide-vue-next';
 import { useGeneralModal } from '@/composables/useGeneralModal';
@@ -13,6 +13,12 @@ const props = defineProps<{
     allProjects: any[];
 
 }>();
+
+const projectDescription = computed(() => String(props.project.description ?? props.project.subtitle ?? props.project.title)
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 160));
 
 const modalData = {
     title: props.project.title,
@@ -42,16 +48,20 @@ const loadMore = () => {
 
 <template>
 
-    <Head :title="props.project.title" />
+    <PageSeoHead
+        :title="props.project.title"
+        :description="projectDescription"
+        :image="`/images/projects/thumbnails/${props.project.slug}.webp`"
+    />
 
     <div
         class="hero-banner relative w-full hero-height flex items-center justify-center text-center text-white overflow-hidden">
 
         <div class="absolute inset-0 w-full h-full">
             <picture>
-                <source media="(min-width: 768px)" :srcset="`/images/projects/${props.project.slug}.jpg`">
+                <source media="(min-width: 768px)" :srcset="`/images/projects/${props.project.slug}.webp`">
 
-                <img :src="`/images/projects/thumbnails/${props.project.slug}.jpg`" :alt="props.project.title"
+                <img :src="`/images/projects/thumbnails/${props.project.slug}.webp`" :alt="props.project.title"
                     class="w-full h-full object-cover transition-transform duration-[2s] group-hover:scale-105" />
             </picture>
 
@@ -80,15 +90,15 @@ const loadMore = () => {
             </p>
         </div>
         <div class="flex justify-center mb-4 md:mb-10">
-            <a @click="openGeneralModal(modalData)"
+            <button type="button" @click="openGeneralModal(modalData)"
                 class="bg-black text-white text-[10px] md:text-[11px] font-light py-3 px-8 uppercase tracking-[0.2em] cursor-pointer flex items-center gap-3 hover:bg-[#bca479] transition-colors duration-300">
                 Download Full Project
                 <Download class="w-4 h-4" />
-            </a>
+            </button>
         </div>
         <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-1.5">
             <div v-for="i in itemsToShow" :key="i" class="relative group overflow-hidden">
-                <img :src="`/images/projects/${props.project.slug}/${props.project.slug}-${i}.jpg`"
+                <img :src="`/images/projects/${props.project.slug}/${props.project.slug}-${i}.webp`"
                     :alt="`${props.project.title} image ${i}`" class="w-full h-full object-cover" loading="lazy" />
             </div>
         </div>

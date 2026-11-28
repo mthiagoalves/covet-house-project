@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import HeroBannerProjects from '@/components/page-components/HeroBannerProjects.vue';
 import ProjectGrid from '@/components/page-components/ProjectGrid.vue';
-import { Head } from '@inertiajs/vue3';
+import PageSeoHead from '@/components/PageSeoHead.vue';
 
 
-defineProps<{
+const props = defineProps<{
     allProjects: any[];
 }>();
 
@@ -13,10 +13,10 @@ defineProps<{
 
 <template>
 
-    <Head title="Projects" />
+    <PageSeoHead title="Projects" description="Discover Covet House interior design projects, luxury homes and hospitality spaces." />
 
-    <HeroBannerProjects :projects=allProjects />
+    <HeroBannerProjects :projects="props.allProjects" />
 
-    <ProjectGrid :projects=allProjects />
+    <ProjectGrid :projects="props.allProjects" />
 
 </template>

@@ -53,7 +53,7 @@ const inputClass = "w-full bg-white border-0 border-b text-[11px] font-bold bord
                     <div class="grid grid-cols-1 md:grid-cols-12 items-center">
 
                         <div class="md:col-span-5">
-                            <img :src="`/images/mockup-ebooks/${props.slugForm}.png`"
+                            <img :src="`/images/mockup-ebooks/${props.slugForm}.webp`"
                                 alt="The Ultimate Inspirations Design Book - Mockup - Covet House" class="m-auto">
                         </div>
 
@@ -110,7 +110,7 @@ const inputClass = "w-full bg-white border-0 border-b text-[11px] font-bold bord
                                     <label for="terms" class="text-[10px]">
                                         BY CLICKING REQUEST YOU CONFIRM THAT YOU HAVE <br class="hidden md:block">
                                         READ AND ACCEPTED OUR
-                                        <Link href="#" class="text-[#bca479]">PRIVACY POLICY.</Link>
+                                        <Link href="/privacy-policy" class="text-[#bca479]">PRIVACY POLICY.</Link>
                                     </label>
                                     <button type="submit" :disabled="form.processing"
                                         class="bg-white text-black py-2 px-10 text-[10px] font-semibold tracking-wider hover:bg-gray-200 transition-colors disabled:opacity-50 cursor-pointer">
@@ -123,12 +123,12 @@ const inputClass = "w-full bg-white border-0 border-b text-[11px] font-bold bord
                     </div>
                 </div>
                 <div
-                    class="lg:col-span-4 flex flex-col items-center justify-center text-center py-14 bg-[url(/images/backgrounds/background-form-home.jpg)] bg-no-repeat bg-cover">
-                    <Link href="#">
+                    class="lg:col-span-4 flex flex-col items-center justify-center text-center py-14 bg-[url(/images/backgrounds/background-form-home.webp)] bg-no-repeat bg-cover">
+                    <Link href="/catalogues-and-ebooks">
                         <p class="text-[1.1rem] tracking-wider leading-5 font-bold text-white mb-4">COVET HOUSE <br>
                             <span class="text-[12px]">CATALOGUE</span>
                         </p>
-                        <img src="/images/mockup-ebooks/catalogue-covet-house.png"
+                        <img src="/images/mockup-ebooks/catalogue-covet-house.webp"
                             alt="The Most Powerful Tool to Inspire" class="mb-6">
                         <p class="border-b border-white text-white tracking-wider transition-colors inline-block">
                             DOWNLOAD NOW

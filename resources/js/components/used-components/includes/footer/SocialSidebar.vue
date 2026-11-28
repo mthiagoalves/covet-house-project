@@ -2,12 +2,12 @@
 import { Link } from '@inertiajs/vue3';
 
 const socialLinks = [
-    { name: 'Instagram', href: 'https://www.instagram.com/covethouse_/', src: 'instagram.png' },
-    { name: 'TikTok', href: 'https://www.tiktok.com/@covethouse_', src: 'tiktok.png' },
-    { name: 'LinkedIn', href: 'https://www.linkedin.com/company/covethousedesign', src: 'linkedin.png' },
-    { name: 'Pinterest', href: 'https://www.pinterest.com/covet__house/', src: 'pinterest.png' },
-    { name: 'Facebook', href: 'https://www.facebook.com/covetlounge', src: 'facebook.png' },
-    { name: 'Whatsapp', href: '#', src: 'whatsapp.png' },
+    { name: 'Instagram', href: 'https://www.instagram.com/covethouse_/', src: 'instagram.webp' },
+    { name: 'TikTok', href: 'https://www.tiktok.com/@covethouse_', src: 'tiktok.webp' },
+    { name: 'LinkedIn', href: 'https://www.linkedin.com/company/covethousedesign', src: 'linkedin.webp' },
+    { name: 'Pinterest', href: 'https://www.pinterest.com/covet__house/', src: 'pinterest.webp' },
+    { name: 'Facebook', href: 'https://www.facebook.com/covetlounge', src: 'facebook.webp' },
+    { name: 'Whatsapp', href: '#', src: 'whatsapp.webp' },
 ];
 </script>
 

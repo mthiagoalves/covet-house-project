@@ -7,7 +7,7 @@ import ShowroomImageGrid from '@/components/page-components/ShowroomImageGrid.vu
 import ShowroomVisitBlock from '@/components/page-components/ShowroomVisitBlock.vue';
 import VirtualTourSection from '@/components/page-components/VirtualTourSection.vue';
 import { useGeneralModal } from '@/composables/useGeneralModal';
-import { Head } from '@inertiajs/vue3';
+import PageSeoHead from '@/components/PageSeoHead.vue';
 
 
 const props = defineProps<{
@@ -33,7 +33,11 @@ const visitDescription = "Interior designers from all over the world are invited
 
 <template>
 
-    <Head :title="showroom.name" />
+    <PageSeoHead
+        :title="props.showroom.name"
+        :description="String(props.showroom.description || 'Explore the Covet House showroom and luxury design collection.')"
+        :image="`/images/showrooms/${props.showroom.slug}/${props.showroom.slug}.webp`"
+    />
 
     <ShowroomHero :slides="heroSlides" />
 

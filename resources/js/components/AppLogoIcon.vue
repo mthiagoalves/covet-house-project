@@ -14,6 +14,6 @@ defineProps<Props>();
 
 <template>
     <picture>
-        <img src="/images/header/logo.png" alt="logo">
+        <img src="/images/header/logo.webp" alt="logo">
     </picture>
 </template>

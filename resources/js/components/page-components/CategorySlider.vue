@@ -10,67 +10,67 @@ const modules = [Autoplay, Navigation];
 const slideData = [
     {
         title: 'SIDEBOARDS',
-        imgSrc: '/images/homepage/category-grid/square-images/sideboards.jpg',
+        imgSrc: '/images/homepage/category-grid/square-images/sideboards.webp',
         href: '/category/casegoods#sideboards'
     },
     {
         title: 'CONSOLES',
-        imgSrc: '/images/homepage/category-grid/square-images/consoles.jpg',
+        imgSrc: '/images/homepage/category-grid/square-images/consoles.webp',
         href: '/category/casegoods#consoles'
     },
     {
         title: 'CABINETS',
-        imgSrc: '/images/homepage/category-grid/square-images/cabinets.jpg',
+        imgSrc: '/images/homepage/category-grid/square-images/cabinets.webp',
         href: '/category/casegoods#cabinets'
     },
     {
         title: 'MIRRORS',
-        imgSrc: '/images/homepage/category-grid/square-images/mirrors.jpg',
+        imgSrc: '/images/homepage/category-grid/square-images/mirrors.webp',
         href: '/category/casegoods#mirrors'
     },
     {
         title: 'ARMCHAIRS',
-        imgSrc: '/images/homepage/category-grid/square-images/armchairs.jpg',
+        imgSrc: '/images/homepage/category-grid/square-images/armchairs.webp',
         href: '/category/seating#armchairs'
     },
     {
         title: 'SOFAS',
-        imgSrc: '/images/homepage/category-grid/square-images/sofas.jpg',
+        imgSrc: '/images/homepage/category-grid/square-images/sofas.webp',
         href: '/category/seating#sofas'
     },
     {
         title: 'DINING CHAIRS',
-        imgSrc: '/images/homepage/category-grid/square-images/dining-chairs.jpg',
+        imgSrc: '/images/homepage/category-grid/square-images/dining-chairs.webp',
         href: '/category/seating#dining-chairs'
     },
     {
         title: 'CENTER TABLES',
-        imgSrc: '/images/homepage/category-grid/square-images/center-tables.jpg',
+        imgSrc: '/images/homepage/category-grid/square-images/center-tables.webp',
         href: '/category/tables#center-tables'
     },
     {
         title: 'DINING TABLES',
-        imgSrc: '/images/homepage/category-grid/square-images/dining-tables.jpg',
+        imgSrc: '/images/homepage/category-grid/square-images/dining-tables.webp',
         href: '/category/tables#dining-tables'
     },
     {
         title: 'SUSPENSION LAMPS',
-        imgSrc: '/images/homepage/category-grid/square-images/suspension-lamps.jpg',
+        imgSrc: '/images/homepage/category-grid/square-images/suspension-lamps.webp',
         href: '/category/lighting#suspension-lamps'
     },
     {
         title: 'WALL LAMPS',
-        imgSrc: '/images/homepage/category-grid/square-images/wall-lamps.jpg',
+        imgSrc: '/images/homepage/category-grid/square-images/wall-lamps.webp',
         href: '/category/lighting#wall-lamps'
     },
     {
         title: 'KIDS',
-        imgSrc: '/images/homepage/category-grid/square-images/kids.jpg',
+        imgSrc: '/images/homepage/category-grid/square-images/kids.webp',
         href: '/category/kids'
     },
     {
         title: 'BATHROOMS',
-        imgSrc: '/images/homepage/category-grid/square-images/bathrooms.jpg',
+        imgSrc: '/images/homepage/category-grid/square-images/bathrooms.webp',
         href: '/category/bathrooms'
     },
 ];

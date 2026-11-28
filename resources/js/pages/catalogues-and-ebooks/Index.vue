@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { Head } from '@inertiajs/vue3';
+import PageSeoHead from '@/components/PageSeoHead.vue';
 import CataloguesHero from '@/components/page-components/CataloguesHero.vue';
 import CatalogueGrid from '@/components/page-components/CatalogueGrid.vue';
 import CategorySlider from '@/components/page-components/CategorySlider.vue';
 import BestSellersProducts from '@/components/page-components/BestSellersProducts.vue';
 
-defineProps<{
+const props = defineProps<{
     pageTitle: string;
     featuredCatalogue: any;
     cataloguesAndEbooks: any[];
@@ -15,7 +15,7 @@ defineProps<{
 
 <template>
 
-    <Head :title="pageTitle" />
+    <PageSeoHead :title="props.pageTitle" description="Browse Covet House catalogues, design books and interior inspiration." />
 
     <CataloguesHero title="The Ultimate Inspirations Design Book" slug="the-ultimate-inspirations-design-book" />
 
@@ -26,7 +26,7 @@ defineProps<{
                 ALL EDITORIAL CONTENT
             </h2>
 
-            <CatalogueGrid :featured="featuredCatalogue" :list="cataloguesAndEbooks" />
+            <CatalogueGrid :featured="props.featuredCatalogue" :list="props.cataloguesAndEbooks" />
         </div>
     </div>
 

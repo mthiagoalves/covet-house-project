@@ -35,7 +35,7 @@ defineProps<{
 <style scoped>
 .hero-banner {
     min-height: calc(100svh - 72px);
-    background: url("/images/homepage/luxury-living-room-with-gold-chandelier-and-curvy-sofas.jpg");
+    background: url("/images/homepage/luxury-living-room-with-gold-chandelier-and-curvy-sofas.webp");
     background-size: cover;
     background-position: center center;
 }

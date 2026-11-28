@@ -7,7 +7,7 @@ import PackagesBlock from '@/components/page-components/PackagesBlock.vue';
 import VideoHero from '@/components/page-components/VideoHero.vue';
 import FormHomepage from '@/components/used-components/includes/FormHomepage.vue';
 import { useGeneralModal } from '@/composables/useGeneralModal';
-import { Head } from '@inertiajs/vue3';
+import PageSeoHead from '@/components/PageSeoHead.vue';
 
 const { open: openGeneralModal } = useGeneralModal();
 
@@ -24,9 +24,9 @@ defineProps<{
 
 <template>
 
-    <Head title="Inteior Design Service" />
+    <PageSeoHead title="Interior Design Service" description="Discover Covet House interior design services, project support and tailored luxury spaces." />
 
-    <VideoHero :video-url-base="videoHeroData.videoUrlBase" />
+    <VideoHero :video-url-base="videoHeroData.videoUrlBase" poster-url="/images/interior-design-service/how-it-works-1.webp" />
 
     <div class="max-w-7xl mx-auto py-8 px-6 text-justify [text-align-last:center]" id="main-content">
         <p class="text-sm font-normal">

@@ -10,12 +10,11 @@ const {imageUrl, altText, title, buttonHref, buttonText} = defineProps<{
     buttonHref?: string;
 }>();
 
-const mobileImageUrl = computed(() => `url('${imageUrl}-mobile.jpg')`);
-const desktopImageUrl = computed(() => `url('${imageUrl}.jpg')`);
+const mobileImageUrl = computed(() => `url('${imageUrl}-mobile.webp')`);
+const desktopImageUrl = computed(() => `url('${imageUrl}.webp')`);
 </script>
 
 <template>
-    <Link :href="buttonHref || '#'">
     <div class="hero-banner relative w-full flex items-end justify-center text-center text-white" role="img"
         :aria-label="altText">
         <div class="relative z-10 w-full p-6 pb-6">
@@ -24,13 +23,12 @@ const desktopImageUrl = computed(() => `url('${imageUrl}.jpg')`);
             <h1 class="relative z-10 text-[11px] md:text-[18px] font-light tracking-wider leading-relaxed"
                 v-html="title"></h1>
 
-            <p
+            <Link v-if="buttonHref" :href="buttonHref"
                 class="relative z-10 inline-block text-[11px] mt-4 bg-white text-black py-2 px-20 font-normal tracking-wider hover:bg-gray-200 transition-colors">
                 {{ buttonText || 'VIEW MORE' }}
-            </p>
+            </Link>
         </div>
     </div>
-    </Link>
 </template>
 
 <style scoped>

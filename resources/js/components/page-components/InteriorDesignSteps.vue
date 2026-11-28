@@ -5,19 +5,19 @@ const steps = [
         number: '1',
         title: 'IT ALL BEGINS WITH A VISION',
         description: 'Every Covet House project starts with a meaningful conversation—an essential moment where we connect with you, understand your aesthetic, your aspirations, and the way you live. Whether we meet in person or virtually, this dialogue allows us to translate your vision into a clear design direction. It’s the foundation of a journey where creativity, craftsmanship, and luxury come together to shape extraordinary interiors that feel uniquely yours.',
-        imgSrc: '/images/interior-design-service/how-it-works-1.jpg'
+        imgSrc: '/images/interior-design-service/how-it-works-1.webp'
     },
     {
         number: '2',
         title: 'DESIGNING AND CURATING YOUR SPACE',
         description: 'From here, we begin developing the concept. Guided by your preferences, we create detailed moodboards that reflect the atmosphere and style you envision. We gather all technical information—from architectural details to existing measurements—to ensure accuracy at every step. Together, we curate the perfect selection of furniture, lighting, and accessories from Covet House’s exclusive portfolio or design bespoke pieces tailored specifically for your project. Every choice of material, finish, and color palette is refined collaboratively, ensuring a seamless and sophisticated final result.',
-        imgSrc: '/images/interior-design-service/how-it-works-2.jpg'
+        imgSrc: '/images/interior-design-service/how-it-works-2.webp'
     },
     {
         number: '3',
         title: 'WHERE THE VISION BECOMES REAL',
         description: 'We then bring your project to life through high-quality 3D renderings, allowing you to experience the textures, lighting, and compositions chosen for your space. This immersive preview shows exactly how each curated piece will harmonize within your interior. Once every detail meets your expectations, our team manages the entire process—ordering, quality control, and worldwide delivery. Covet House is committed to transforming spaces into timeless expressions of luxury, ensuring that your dream interior becomes an exceptional reality.',
-        imgSrc: '/images/interior-design-service/how-it-works-3.jpg'
+        imgSrc: '/images/interior-design-service/how-it-works-3.webp'
     }
 ];
 </script>

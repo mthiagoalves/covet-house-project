@@ -2,6 +2,7 @@
 import { Swiper, SwiperSlide } from 'swiper/vue';
 import { Autoplay, EffectFade, Pagination, Navigation } from 'swiper/modules';
 import { ref } from 'vue';
+import { vLazyVideo } from '@/composables/useLazyVideo';
 import 'swiper/css';
 import 'swiper/css/effect-fade';
 import 'swiper/css/pagination';
@@ -13,6 +14,7 @@ interface Slide {
     url: string;
     title: string;
     subtitle: string;
+    poster_url: string;
     link_url?: string;
 }
 
@@ -32,9 +34,9 @@ function toggleMute() {
     <div class="w-full relative h-[calc(100svh-72px)] md:h-[calc(100svh-108px)] bg-black overflow-hidden">
 
         <div v-if="slides.length === 1" class="relative w-full h-full">
-            <video class="absolute inset-0 w-full h-full object-cover" autoplay loop playsinline :muted="isMuted">
-                <source :src="`${slides[0].url}.mp4`" type="video/mp4" media="(min-width: 768px)">
-                <source :src="`${slides[0].url}-m.mp4`" type="video/mp4" media="(max-width: 767px)">
+            <video v-lazy-video class="absolute inset-0 w-full h-full object-cover" autoplay loop playsinline :muted="isMuted" preload="none" :poster="slides[0].poster_url">
+                <source :data-src="`${slides[0].url}.mp4`" type="video/mp4" media="(min-width: 768px)">
+                <source :data-src="`${slides[0].url}-m.mp4`" type="video/mp4" media="(max-width: 767px)">
             </video>
 
             <div
@@ -56,8 +58,8 @@ function toggleMute() {
             <button @click="toggleMute"
                 class="absolute bottom-6 left-10 z-30 w-8 h-8 text-white opacity-70 hover:opacity-100 transition-opacity cursor-pointer"
                 aria-label="Toggle mute">
-                <img v-if="isMuted" src="/images/icons/speakers-white-mute.png" class="h-5" alt="Muted">
-                <img v-else src="/images/icons/speakers-white.png" class="h-5" alt="Unmuted">
+                <img v-if="isMuted" src="/images/icons/speakers-white-mute.webp" class="h-5" alt="Muted">
+                <img v-else src="/images/icons/speakers-white.webp" class="h-5" alt="Unmuted">
             </button>
         </div>
 
@@ -65,9 +67,9 @@ function toggleMute() {
             :autoplay="{ delay: 6000, disableOnInteraction: false }" :pagination="{ clickable: true }"
             :navigation="true" class="h-full w-full showroom-hero-swiper">
             <SwiperSlide v-for="(slide, index) in slides" :key="index" class="relative w-full h-full">
-                <video class="absolute inset-0 w-full h-full object-cover" autoplay loop :muted="isMuted" playsinline>
-                    <source :src="`${slide.url}.mp4`" type="video/mp4" media="(min-width: 768px)">
-                    <source :src="`${slide.url}-m.mp4`" type="video/mp4" media="(max-width: 767px)">
+                <video v-lazy-video class="absolute inset-0 w-full h-full object-cover" autoplay loop :muted="isMuted" playsinline preload="none" :poster="slide.poster_url">
+                    <source :data-src="`${slide.url}.mp4`" type="video/mp4" media="(min-width: 768px)">
+                    <source :data-src="`${slide.url}-m.mp4`" type="video/mp4" media="(max-width: 767px)">
                 </video>
 
                 <div
@@ -90,8 +92,8 @@ function toggleMute() {
                 <button @click="toggleMute"
                     class="absolute bottom-6 left-10 w-8 h-8 text-white opacity-70 hover:opacity-100 transition-opacity cursor-pointer z-50"
                     aria-label="Toggle mute">
-                    <img v-if="isMuted" src="/images/icons/speakers-white-mute.png" class="h-5" alt="Muted">
-                    <img v-else src="/images/icons/speakers-white.png" class="h-5" alt="Unmuted">
+                    <img v-if="isMuted" src="/images/icons/speakers-white-mute.webp" class="h-5" alt="Muted">
+                    <img v-else src="/images/icons/speakers-white.webp" class="h-5" alt="Unmuted">
                 </button>
             </SwiperSlide>
         </Swiper>

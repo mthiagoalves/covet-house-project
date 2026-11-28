@@ -13,9 +13,9 @@ const {virtualTourUrl, showroomName, showroomSlug} = defineProps<{
         <a :href="virtualTourUrl" target="_blank" rel="noopener noreferrer" class="block w-full">
             <picture>
                 <source media="(max-width: 767px)"
-                    :srcset="`/images/showrooms/${showroomSlug}/virtual-tour-${showroomSlug}-m.jpg`">
+                    :srcset="`/images/showrooms/${showroomSlug}/virtual-tour-${showroomSlug}-m.webp`">
 
-                <img :src="`/images/showrooms/${showroomSlug}/virtual-tour-${showroomSlug}.jpg`"
+                <img :src="`/images/showrooms/${showroomSlug}/virtual-tour-${showroomSlug}.webp`"
                     :alt="`${showroomName} Virtual Tour`" class="w-full h-auto object-cover" loading="lazy" />
             </picture>
         </a>

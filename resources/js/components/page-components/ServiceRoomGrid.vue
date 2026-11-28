@@ -5,22 +5,22 @@ const rooms = [
     {
         title: 'ENTRYWAYS',
         href: '/room-by-room/entryways',
-        imgSrc: '/images/products/inspirations-section/entryways.jpg'
+        imgSrc: '/images/products/inspirations-section/entryways.webp'
     },
     {
         title: 'LIVING ROOMS',
         href: '/room-by-room/living-rooms',
-        imgSrc: '/images/products/inspirations-section/living-rooms.jpg'
+        imgSrc: '/images/products/inspirations-section/living-rooms.webp'
     },
     {
         title: 'DINING ROOMS',
         href: '/room-by-room/dining-rooms',
-        imgSrc: '/images/products/inspirations-section/dining-rooms.jpg'
+        imgSrc: '/images/products/inspirations-section/dining-rooms.webp'
     },
     {
         title: 'BEDROOMS',
         href: '/room-by-room/bedrooms',
-        imgSrc: '/images/products/inspirations-section/bedrooms.jpg'
+        imgSrc: '/images/products/inspirations-section/bedrooms.webp'
     }
 ];
 </script>

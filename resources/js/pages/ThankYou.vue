@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { Head, Link } from '@inertiajs/vue3';
-import { ChevronLeft } from 'lucide-vue-next';
 </script>
 
 <template>
 
-    <Head title="Thank You" />
+    <Head title="Thank You">
+        <meta name="robots" content="noindex, nofollow" />
+    </Head>
 
     <div class="bg-white flex flex-col">
 
@@ -34,26 +35,30 @@ import { ChevronLeft } from 'lucide-vue-next';
                 </p>
 
                 <div class="flex items-center gap-8 mb-8">
-                    <a href="#"
+                    <a href="https://www.instagram.com/covethouse_/" target="_blank" rel="noopener noreferrer"
                         class="w-8 h-8 rounded-full border border-black flex items-center justify-center transition-colors group">
-                        <img src="/images/icons/instagram.png" alt="Instagram"
+                        <img src="/images/icons/instagram.webp" alt="Instagram"
                             class="h-4 w-4 transition-all duration-300">
                     </a>
-                    <a href="#"
+                    <a href="https://www.tiktok.com/@covethouse_" target="_blank" rel="noopener noreferrer"
                         class="w-8 h-8 rounded-full border border-black flex items-center justify-center transition-colors">
-                        <img src="/images/icons/tiktok.png" alt="TikTok" class="h-4 w-4 transition-all duration-300">
+                        <img src="/images/icons/tiktok.webp" alt="TikTok" class="h-4 w-4 transition-all duration-300">
                     </a>
-                    <a href="#"
+                    <a href="https://www.pinterest.com/covet__house/" target="_blank" rel="noopener noreferrer"
                         class="w-8 h-8 rounded-full border border-black flex items-center justify-center transition-colors">
-                        <img src="/images/icons/pinterest.png" alt="Pinterest"
+                        <img src="/images/icons/pinterest.webp" alt="Pinterest"
                             class="h-4 w-4 transition-all duration-300">
                     </a>
-                    <a href="#"
+                    <a href="https://www.linkedin.com/company/covethousedesign" target="_blank" rel="noopener noreferrer"
                         class="w-8 h-8 rounded-full border border-black flex items-center justify-center transition-colors">
-                        <img src="/images/icons/linkedin.png" alt="LinkedIn"
+                        <img src="/images/icons/linkedin.webp" alt="LinkedIn"
                             class="h-4 w-4 transition-all duration-300">
                     </a>
                 </div>
+
+                <p class="text-[10px] text-gray-500 mb-6">
+                    Please review our <Link href="/privacy-policy" class="underline">Privacy Policy</Link>.
+                </p>
 
                 <Link href="/"
                     class="text-[10px] md:text-[14px] uppercase tracking-widest underline underline-offset-4 mb-10 hover:text-gray-600 transition-colors">
@@ -65,7 +70,7 @@ import { ChevronLeft } from 'lucide-vue-next';
                     <div class="flex items-center gap-2">
                         <a href="https://wa.me/351911780428?text=Hello.%20I%20was%20browsing%20Covet%20House%27s%20Website%20and%20would%20love%20to%20know%20more%20about%20the%20brand%20and%20receive%20your%20latest%20catalogue.%20Thank%20You%21
                         ">
-                            <img src="/images/icons/whatsapp.png" alt="Whatsapp"
+                            <img src="/images/icons/whatsapp.webp" alt="Whatsapp"
                                 class="h-4 w-4 transition-all duration-300">
                         </a>
                         <span>+351 911 780 428</span>
@@ -88,10 +93,10 @@ import { ChevronLeft } from 'lucide-vue-next';
             <h3 class="text-sm md:text-2xl uppercase tracking-widest font-medium mb-3">
                 Do you know our <b>curated products?</b>
             </h3>
-            <a href="/products"
+            <Link href="/all-products"
                 class="text-[10px] md:text-[13px] uppercase tracking-widest underline underline-offset-4 hover:text-gray-300 transition-colors">
                 Explore
-            </a>
+            </Link>
         </div>
 
     </div>

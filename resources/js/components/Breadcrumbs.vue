@@ -29,9 +29,8 @@ defineProps<{
                     </template>
                     <template v-else>
                         <BreadcrumbLink as-child>
-                            <Link :href="item.href ?? '#'">{{
-                                item.title
-                            }}</Link>
+                            <Link v-if="item.href" :href="item.href">{{ item.title }}</Link>
+                            <span v-else>{{ item.title }}</span>
                         </BreadcrumbLink>
                     </template>
                 </BreadcrumbItem>

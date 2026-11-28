@@ -3,7 +3,6 @@ import { ref, computed } from 'vue';
 import { useGeneralModal } from '@/composables/useGeneralModal';
 import { ChevronDown, ChevronUp } from 'lucide-vue-next';
 import { Link, useForm } from '@inertiajs/vue3';
-import { countries } from '@/data/countries';
 import { industries } from '@/data/industries';
 
 const props = defineProps<{
@@ -90,7 +89,7 @@ const termsContent = `
 `;
 
 // --- IMAGEM TÉCNICA DINÂMICA ---
-const technicalImageUrl = computed(() => `/images/products/${props.product.category.slug}/${props.product.slug}/human-scale.png`);
+const technicalImageUrl = computed(() => `/images/products/${props.product.category.slug}/${props.product.slug}/human-scale.webp`);
 
 // Começa assumindo que a imagem vai dar certo (falso para erro)
 const hasImageError = ref(false);
@@ -284,8 +283,8 @@ const inputClass = "w-full bg-white border border-gray-300 py-2 px-4 text-xs tra
                                 <div class="flex items-start justify-between gap-2"><label for="terms"
                                         class="text-[10px]"> BY CLICKING
                                         REQUEST YOU
-                                        CONFIRM THAT YOU HAVE <br class="hidden md:block"> READ AND ACCEPTED OUR <a
-                                            class="text-[#bca479]" href="">PRIVACY POLICY.</a></label>
+                                        CONFIRM THAT YOU HAVE <br class="hidden md:block"> READ AND ACCEPTED OUR <Link href="/privacy-policy"
+                                            class="text-[#bca479]">PRIVACY POLICY.</Link></label>
                                     <button type="submit"
                                         class="bg-black text-white text-[10px] font-bold py-2 px-8 tracking-widest hover:bg-gray-800 transition-colors uppercase w-full md:w-auto cursor-pointer"
                                         :disabled="customizationForm.processing">

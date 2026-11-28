@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
-import { computed, ref } from 'vue';
+import { ref } from 'vue';
 
 // Swiper Imports
 import { Swiper, SwiperSlide } from 'swiper/vue';
@@ -40,9 +40,9 @@ defineProps<{
 
                     <div class="absolute inset-0 w-full h-full">
                         <picture>
-                            <source media="(min-width: 768px)" :srcset="`/images/projects/${project.slug}.jpg`">
+                            <source media="(min-width: 768px)" :srcset="`/images/projects/${project.slug}.webp`">
 
-                            <img :src="`/images/projects/thumbnails/${project.slug}.jpg`" :alt="project.title"
+                            <img :src="`/images/projects/thumbnails/${project.slug}.webp`" :alt="project.title"
                                 class="w-full h-full object-cover transition-transform duration-[2s] group-hover:scale-105" />
                         </picture>
 

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
-import { ref, computed, onMounted, onUnmounted, nextTick, watch } from 'vue';
+import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue';
 // Props recebidas do Pai (Index.vue)
 const props = defineProps<{
     featured: any;
@@ -106,11 +106,11 @@ onUnmounted(() => {
             <div class="flex flex-col items-center justify-center text-center h-full">
                 <div class="bg-[#e5e5e5] mb-2 h-full">
                     <div class="w-full h-full relative group cursor-pointer overflow-hidden">
-                        <a :href="`/catalogues-and-ebooks/${featured.slug}`">
-                            <img :src="`/images/catalogues-and-ebooks/thumbnails/${featured.slug}-featured.png`"
+                        <Link :href="`/catalogues-and-ebooks/${featured.slug}`">
+                            <img :src="`/images/catalogues-and-ebooks/thumbnails/${featured.slug}-featured.webp`"
                                 :alt="featured.title"
                                 class="w-full h-full object-cover shadow-lg transition-transform duration-700" />
-                        </a>
+                        </Link>
                     </div>
                 </div>
 
@@ -131,11 +131,11 @@ onUnmounted(() => {
                         </svg>
                     </div>
 
-                    <a :href="`/catalogues-and-ebooks/${featured.slug}`" :class="btnClass">
+                    <Link :href="`/catalogues-and-ebooks/${featured.slug}`" :class="btnClass">
                         <span>Download Now</span>
                         <span
                             class="text-lg leading-none group-hover:translate-x-1 transition-transform ml-2 mb-0.5">›</span>
-                    </a>
+                    </Link>
                 </div>
 
             </div>
@@ -148,12 +148,12 @@ onUnmounted(() => {
                     <div class="w-full bg-[#e4e4e4] mb-2 relative overflow-hidden cursor-pointer py-4">
                         <a v-if="item.external_link && item.external_link !== '#'" :href="item.external_link"
                             target="_blank" rel="noopener noreferrer" class="block overflow-hidden">
-                            <img :src="`/images/mockup-ebooks/${item.slug}.png`" :alt="item.title"
+                            <img :src="`/images/mockup-ebooks/${item.slug}.webp`" :alt="item.title"
                                 class="w-full h-full object-cover" />
                         </a>
 
                         <Link v-else :href="`/catalogues-and-ebooks/${item.slug}`" class="block overflow-hidden">
-                            <img :src="`/images/mockup-ebooks/${item.slug}.png`" :alt="item.title"
+                            <img :src="`/images/mockup-ebooks/${item.slug}.webp`" :alt="item.title"
                                 class="w-full h-full object-cover" />
                         </Link>
                     </div>
@@ -169,7 +169,7 @@ onUnmounted(() => {
                                     d="M5 13l4 4L19 7" />
                             </svg>
                         </div>
-                        <a :href="`/catalogues-and-ebooks/thumbnails/${item.slug}/thumbnail.png`"
+                        <a :href="`/images/catalogues-and-ebooks/${item.slug}/thumbnail.webp`" download
                             :class="[btnClass, 'py-2.5']">
                             <span class="text-[7px] md:text-[9px]">Download now</span>
                             <span
@@ -189,12 +189,12 @@ onUnmounted(() => {
             <div class="w-full bg-[#e4e4e4] mb-2 relative overflow-hidden cursor-pointer py-4">
                 <a v-if="item.external_link && item.external_link !== '#'" :href="item.external_link" target="_blank"
                     rel="noopener noreferrer" class="block overflow-hidden">
-                    <img :src="`/images/mockup-ebooks/${item.slug}.png`" :alt="item.title"
+                    <img :src="`/images/mockup-ebooks/${item.slug}.webp`" :alt="item.title"
                         class="w-full h-full object-cover" />
                 </a>
 
                 <Link v-else :href="`/catalogues-and-ebooks/${item.slug}`" class="block overflow-hidden">
-                    <img :src="`/images/mockup-ebooks/${item.slug}.png`" :alt="item.title"
+                    <img :src="`/images/mockup-ebooks/${item.slug}.webp`" :alt="item.title"
                         class="w-full h-full object-cover" />
                 </Link>
             </div>
@@ -209,7 +209,7 @@ onUnmounted(() => {
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
                     </svg>
                 </div>
-                <a :href="`/catalogues-and-ebooks/thumbnails/${item.slug}/thumbnail.png`" :class="[btnClass, 'py-2.5']">
+                <a :href="`/images/catalogues-and-ebooks/${item.slug}/thumbnail.webp`" download :class="[btnClass, 'py-2.5']">
                     <span class="text-[7px] md:text-[9px]">Download now</span>
                     <span
                         class="text-base leading-none group-hover:translate-x-1 transition-transform ml-2 mb-0.5">›</span>

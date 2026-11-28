@@ -2,6 +2,7 @@
 import { useForm, Link } from '@inertiajs/vue3';
 import { Navigation } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/vue';
+import { vLazyImage } from '@/composables/useLazyImage';
 
 import 'swiper/css';
 import 'swiper/css/navigation';
@@ -11,72 +12,75 @@ const slideData = [
         id: 'modern-haven',
         title: 'A MODERN HAVEN BY THE LAKE',
         subtitle: 'A SWISS VILLA BETWEEN GENEVA AND LAUSANNE',
-        imgSrc: '/images/mockup-ebooks/a-modern-haven-by-the-lake.png',
-        linkToPage: '#',
-        formPostUrl: '/download-catalogue'
+        imgSrc: '/images/mockup-ebooks/a-modern-haven-by-the-lake.webp',
+        linkToPage: '/catalogues-and-ebooks',
+        formPostUrl: '/downloads/general-download'
     },
     {
         id: 'powerful-tool',
         title: 'NEW CATALOGUE',
         subtitle: 'COVET HOUSE',
-        imgSrc: '/images/mockup-ebooks/catalogue-covet-house.png',
-        linkToPage: '#',
-        formPostUrl: '/download-catalogue'
+        imgSrc: '/images/mockup-ebooks/catalogue-covet-house.webp',
+        linkToPage: '/catalogues-and-ebooks',
+        formPostUrl: '/downloads/general-download'
     },
     {
-        id: 'inspirations-book',
+        id: 'ultimate-inspirations-design-book',
         title: 'THE ULTIMATE INSPIRATIONS',
         subtitle: 'DESIGN BOOK',
-        imgSrc: '/images/mockup-ebooks/the-ultimate-inspirations-design-book.png',
-        linkToPage: '#',
-        formPostUrl: '/download-catalogue'
+        imgSrc: '/images/mockup-ebooks/the-ultimate-inspirations-design-book.webp',
+        linkToPage: '/catalogues-and-ebooks',
+        formPostUrl: '/downloads/general-download'
     },
     {
-        id: 'inspirations-book',
+        id: '100-luxury-kids-rooms-circu',
         title: '100 LUXURY KIDS ROOMS',
         subtitle: 'CIRCU',
-        imgSrc: '/images/mockup-ebooks/100-luxury-kids-rooms-circu.png',
-        linkToPage: '#',
-        formPostUrl: '/download-catalogue'
+        imgSrc: '/images/mockup-ebooks/100-luxury-kids-rooms-circu.webp',
+        linkToPage: '/catalogues-and-ebooks',
+        formPostUrl: '/downloads/general-download'
     },
     {
-        id: 'inspirations-book',
+        id: 'signature-capsules-inspirations-book',
         title: 'THE SIGNATURE CAPSULES INSPIRATIONS DESIGN BOOK',
         subtitle: 'COVET COLLECTION',
-        imgSrc: '/images/mockup-ebooks/the-signature-capsules-inspirations-book.png',
-        linkToPage: '#',
-        formPostUrl: '/download-catalogue'
+        imgSrc: '/images/mockup-ebooks/the-signature-capsules-inspirations-book.webp',
+        linkToPage: '/catalogues-and-ebooks',
+        formPostUrl: '/downloads/general-download'
     },
     {
-        id: 'inspirations-book',
+        id: 'neutral-modern-inspirations-book-caffe-latte',
         title: 'NEUTRAL MODERN INSPIRATIONS BOOK',
         subtitle: 'CAFFE LATTE',
-        imgSrc: '/images/mockup-ebooks/neutral-modern-inspirations-book-caffe-latte.png',
-        linkToPage: '#',
-        formPostUrl: '/download-catalogue'
+        imgSrc: '/images/mockup-ebooks/neutral-modern-inspirations-book-caffe-latte.webp',
+        linkToPage: '/catalogues-and-ebooks',
+        formPostUrl: '/downloads/general-download'
     },
     {
-        id: 'inspirations-book',
+        id: 'catalogue-boca-do-lobo',
         title: 'CATALOGUE',
         subtitle: 'BOCA DO LOBO',
-        imgSrc: '/images/mockup-ebooks/catalogue-boca-lobo.png',
-        linkToPage: '#',
-        formPostUrl: '/download-catalogue'
+        imgSrc: '/images/mockup-ebooks/catalogue-boca-lobo.webp',
+        linkToPage: '/catalogues-and-ebooks',
+        formPostUrl: '/downloads/general-download'
     },
     {
-        id: 'inspirations-book',
+        id: 'coveted-30',
         title: 'COVETED MAGAZINE',
         subtitle: '30TH EDITION',
-        imgSrc: '/images/mockup-ebooks/coveted-30.png',
-        linkToPage: '#',
-        formPostUrl: '/download-catalogue'
+        imgSrc: '/images/mockup-ebooks/coveted-30.webp',
+        linkToPage: '/catalogues-and-ebooks',
+        formPostUrl: '/downloads/general-download'
     },
 ];
 
 
 const forms = slideData.map(slide => useForm({
     email: '',
-    catalogue_id: slide.id
+    catalogue_id: slide.id,
+    catalogue_title: slide.title,
+    formType: 'Catalogue',
+    privacy_policy: false,
 }));
 
 function submit(form: typeof forms[0], url: string) {
@@ -118,10 +122,14 @@ const modules = [Navigation];
                         <h3 class="text-sm font-semibold text-white tracking-wider">{{ slide.title }}</h3>
                         <p class="text-sm text-white h-8">{{ slide.subtitle }}</p>
 
-                        <img :src="slide.imgSrc" :alt="slide.title" class="h-auto m-auto mb-4 max-w-[400px] max-h-[400px]"/>
+                        <img v-lazy-image :data-src="slide.imgSrc" :alt="slide.title" width="400" height="400" class="h-auto m-auto mb-4 max-w-[400px] max-h-[400px]"/>
 
                         </Link>
                         <form @submit.prevent="submit(forms[index], slide.formPostUrl)" class="w-9/12 mx-auto">
+                            <label class="mb-2 flex items-start gap-2 text-left text-[10px] text-white">
+                                <input v-model="forms[index].privacy_policy" type="checkbox" required class="mt-0.5">
+                                <span>I agree to the <Link href="/privacy-policy" class="underline">Privacy Policy</Link>.</span>
+                            </label>
                             <div class="flex items-center bg-[#333333] border border-white p-1">
                                 <input type="email" v-model="forms[index].email"
                                     class="w-full bg-transparent border-0 text-white placeholder-gray-500 text-sm focus:outline-none px-2"

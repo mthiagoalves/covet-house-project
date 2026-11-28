@@ -2,6 +2,7 @@
 import { Link } from '@inertiajs/vue3';
 import { computed } from 'vue';
 import CategoryFormItem from './CategoryFormItem.vue';
+import { vLazyImage } from '@/composables/useLazyImage';
 
 
 interface LinkItem {
@@ -51,7 +52,7 @@ const desktopHeroHeight = computed(() => 'calc(100svh - 108px)');
                 <div v-for="(item, index) in set.row1" :key="index">
 
                     <Link v-if="item.type === 'link'" :href="item.href" class="relative group block bg-black">
-                    <img :src="item.imgSrc" :alt="item.altText" loading="lazy" />
+                    <img v-lazy-image :data-src="item.imgSrc" :alt="item.altText" />
                     <div class="absolute bottom-0 left-0 right-0 h-1/12 bg-gradient-to-t from-black/50 to-transparent">
                     </div>
                     <h3
@@ -69,7 +70,7 @@ const desktopHeroHeight = computed(() => 'calc(100svh - 108px)');
                 <div v-for="(item, index) in set.row2" :key="index">
 
                     <Link v-if="item.type === 'link'" :href="item.href" class="relative group block bg-black">
-                    <img :src="item.imgSrc" :alt="item.altText" loading="lazy" />
+                    <img v-lazy-image :data-src="item.imgSrc" :alt="item.altText" />
                     <div class="absolute bottom-0 left-0 right-0 h-1/12 bg-gradient-to-t from-black/50 to-transparent">
                     </div>
                     <h3
@@ -86,10 +87,10 @@ const desktopHeroHeight = computed(() => 'calc(100svh - 108px)');
             <div v-if="set.banner" class="grid grid-cols-1 pb-1.5">
                 <Link :href="set.banner.href"
                     class="category-banner relative group block aspect-video md:aspect-auto bg-gray-200 dark:bg-gray-800">
-                <img :src="set.banner.imgSrc" :alt="set.banner.altText"
-                    class="absolute inset-0 w-full h-full object-cover hidden md:block" loading="lazy" />
-                <img :src="set.banner.imgSrcMobile" :alt="set.banner.altText"
-                    class="block md:hidden" loading="lazy" />
+                <img v-lazy-image :data-src="set.banner.imgSrc" :alt="set.banner.altText"
+                    class="absolute inset-0 w-full h-full object-cover hidden md:block" />
+                <img v-lazy-image :data-src="set.banner.imgSrcMobile" :alt="set.banner.altText"
+                    class="block md:hidden" />
                 <div class="absolute bottom-0 left-0 right-0 h-1/12 bg-gradient-to-t from-black/50 to-transparent">
                 </div>
                 <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full text-white text-center p-4">

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import ProductCard from '@/components/product/ProductCard.vue';
-import { Head, Link } from '@inertiajs/vue3';
+import { Link } from '@inertiajs/vue3';
+import PageSeoHead from '@/components/PageSeoHead.vue';
 import { computed, onMounted, ref } from 'vue';
 import AnchorMenu from '@/components/page-components/AnchorMenu.vue';
 import ProductFormCard from '@/components/product/ProductFormCard.vue';
@@ -46,49 +47,49 @@ const formCardToInject: FormCardData = {
     title: 'NEW CATALOGUE',
     subtitle: 'COVET HOUSE',
     slug: 'new-catalogue-covet-house',
-    imgSrc: '/images/homepage/category-grid/new-catalogue-covet-house.jpg',
+    imgSrc: '/images/homepage/category-grid/new-catalogue-covet-house.webp',
 };
 
 const staticMenuItems = [
     {
         title: 'Casegoods',
         subtitle: 'Explore our curated selection of cabinets, sideboards, and consoles.',
-        imageUrl: '/images/anchor-menu/cabinets.jpg',
+        imageUrl: '/images/anchor-menu/cabinets.webp',
         altText: 'Elegant casegoods collection featuring cabinets, sideboards, and consoles - discover Covet House`s finest designs.',
         anchorHref: '#casegoods'
     },
     {
         title: 'Seating',
         subtitle: 'Discover a variety of chairs, sofas, and stools for every style.',
-        imageUrl: '/images/anchor-menu/armchairs.jpg',
+        imageUrl: '/images/anchor-menu/armchairs.webp',
         altText: 'Luxurious seating options including chairs, sofas, and stools - find your perfect fit with Covet House.',
         anchorHref: '#seating'
     },
     {
         title: 'Tables',
         subtitle: 'Browse our range of dining, coffee, and side tables.',
-        imageUrl: '/images/anchor-menu/tables.jpg',
+        imageUrl: '/images/anchor-menu/tables.webp',
         altText: 'Stylish tables collection featuring dining tables, coffee tables, and side tables - shop Covet House`s exclusive designs.',
         anchorHref: '#tables'
     },
     {
         title: 'Lighting',
         subtitle: 'Illuminate your space with our designer lighting fixtures.',
-        imageUrl: '/images/anchor-menu/lighting.jpg',
+        imageUrl: '/images/anchor-menu/lighting.webp',
         altText: 'Designer lighting fixtures to brighten your home - explore Covet House`s exquisite lighting collection.',
         anchorHref: '#lighting'
     },
     {
         title: 'Kids',
         subtitle: 'Charming furniture and decor for children’s rooms.',
-        imageUrl: '/images/anchor-menu/kids.jpg',
+        imageUrl: '/images/anchor-menu/kids.webp',
         altText: 'Charming children`s furniture and decor - create a magical space with Covet House`s kids collection.',
         anchorHref: '#kids'
     },
     {
         title: 'Bathrooms',
         subtitle: 'Elegant bathroom furniture and accessories.',
-        imageUrl: '/images/anchor-menu/bathrooms.jpg',
+        imageUrl: '/images/anchor-menu/bathrooms.webp',
         altText: 'Elegant bathroom furniture and accessories - enhance your bathroom with Covet House`s sophisticated designs.',
         anchorHref: '#bathrooms'
     },
@@ -111,17 +112,13 @@ function loadMore(groupSlug: string) {
 }
 
 const bestSellers = computed(() => {
-    if (!props.productGroups) return [];
+    if (props.category || !props.productGroups) return [];
 
-    // flatMap: Extrai os produtos de todos os grupos e junta em um único array
-    const extracted = props.productGroups.flatMap(group =>
-        group.products.filter(item => item.type === 'product' && item.is_best_seller)
+    const products = props.productGroups.flatMap(group =>
+        group.products.filter(item => item.type === 'product' && item.is_best_seller === true)
     ) as ProductData[];
 
-    // Proteção extra: Remove duplicatas caso o mesmo produto venha em subcategorias diferentes (remover comentario apos temos todos os produtos em DB)
-    // const uniqueBestSellers = Array.from(new Map(extracted.map(item => [item.id, item])).values());
-
-    return extracted;
+    return Array.from(new Map(products.map(product => [product.id, product])).values());
 });
 
 const displayGroups = computed(() => {
@@ -129,7 +126,7 @@ const displayGroups = computed(() => {
 
     return props.productGroups.map(group => {
 
-        let productsWithInjections: GridItem[] = [...group.products];
+        const productsWithInjections: GridItem[] = [...group.products];
 
         // Injeção do Form de Seating
         if (!props.category && group.category_slug === 'seating') {
@@ -170,7 +167,7 @@ const menuItems = computed(() => {
             .map(group => ({
                 title: group.category_name,
                 subtitle: `${group.products.length} PRODUCTS`,
-                imageUrl: `/images/anchor-menu/${group.category_slug}.jpg` || 'https://placehold.co/840x1060/333/fff?text=?',
+                imageUrl: `/images/anchor-menu/${group.category_slug}.webp` || 'https://placehold.co/840x1060/333/fff?text=?',
                 altText: group.category_name,
                 anchorHref: `#${group.category_slug}`
             }));
@@ -181,12 +178,16 @@ const menuItems = computed(() => {
 
 <template>
 
-    <Head :title="pageTitle" />
+    <PageSeoHead
+        :title="pageTitle"
+        :description="category?.description || 'Browse Covet House furniture, lighting and accessories across our curated product collections.'"
+    />
 
     <div class="bg-[#eeeeee] text-white min-h-screen">
         <AnchorMenu :items="menuItems" />
         <div class="max-w-full mx-auto p-1 text-center">
-            <section id="best-sellers"
+            <h1 class="sr-only">{{ pageTitle }}</h1>
+            <section v-if="!category && bestSellers.length" id="best-sellers"
                 class="scroll-mt-[72px] md:scroll-mt-[108px] mb-4">
                 <h2 class="text-xl uppercase font-light text-black my-4 tracking-widest">
                     BEST SELLERS

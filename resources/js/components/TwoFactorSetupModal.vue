@@ -264,8 +264,7 @@ watch(
                                 </PinInput>
                                 <InputError
                                     :message="
-                                        errors?.confirmTwoFactorAuthentication
-                                            ?.code
+                                        errors?.[0]
                                     "
                                 />
                             </div>

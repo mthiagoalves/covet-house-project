@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted, onBeforeUnmount } from 'vue';
-import { useForm } from '@inertiajs/vue3';
+import { Link, useForm } from '@inertiajs/vue3';
 import { countries } from '@/data/countries';
 
 const isOpen = ref(false);
@@ -77,7 +77,7 @@ const submit = () => {
 const contentPopup = {
     title: 'ANNUAL FURNITURE SALE',
     subtitle: 'ELEVATE YOUR PROJECT WITH STATEMENT PIECES IN STOCK',
-    imgSrc: '/images/popups/annual-sale-popup.jpg',
+    imgSrc: '/images/popups/annual-sale-popup.webp',
 };
 
 const inputClass = "w-full bg-white border-0 py-2 px-2 text-black placeholder-gray-500 uppercase text-xs tracking-wider focus:ring-0";
@@ -129,8 +129,8 @@ const inputClass = "w-full bg-white border-0 py-2 px-2 text-black placeholder-gr
 
                         <div class="flex justify-between">
                             <div class="text-[9px] text-white text-left leading-tight">
-                                BY CLICKING REQUEST YOU CONFIRM THAT YOU HAVE <br> READ AND ACCEPTED OUR <a href="#"
-                                    class="text-[#bca479]">PRIVACY POLICY</a>.
+                            BY CLICKING REQUEST YOU CONFIRM THAT YOU HAVE <br> READ AND ACCEPTED OUR <Link href="/privacy-policy"
+                                class="text-[#bca479]">PRIVACY POLICY</Link>.
                             </div>
 
                             <button type="submit"

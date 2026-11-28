@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Head } from '@inertiajs/vue3';
+import PageSeoHead from '@/components/PageSeoHead.vue';
 import VideoHero from '@/components/page-components/VideoHero.vue';
 import CategorySlider from '@/components/page-components/CategorySlider.vue';
 import FirstVerticalScrollSlider from '@/components/page-components/FirstVerticalScrollSlider.vue';
@@ -16,7 +16,7 @@ const whyWorkWithUsData = {
     mainTitle: 'WHY WORK WITH US',
     slides: [
         {
-            imgSrc: '/images/about-scroll-slider/tailored-service.jpg',
+            imgSrc: '/images/about-scroll-slider/tailored-service.webp',
             items: [
                 {
                     title: 'TAILORED SERVICE',
@@ -26,7 +26,7 @@ const whyWorkWithUsData = {
             ]
         },
         {
-            imgSrc: '/images/about-scroll-slider/stocklist.jpg',
+            imgSrc: '/images/about-scroll-slider/stocklist.webp',
             items: [
 
                 {
@@ -36,7 +36,7 @@ const whyWorkWithUsData = {
             ]
         },
         {
-            imgSrc: '/images/about-scroll-slider/covet-studio.jpg',
+            imgSrc: '/images/about-scroll-slider/covet-studio.webp',
             items: [
                 {
                     title: 'COVET STUDIO',
@@ -45,7 +45,7 @@ const whyWorkWithUsData = {
             ]
         },
         {
-            imgSrc: '/images/about-scroll-slider/bespoke.jpg',
+            imgSrc: '/images/about-scroll-slider/bespoke.webp',
             items: [
                 {
                     title: 'BESPOKE PRODUCTIONS',
@@ -54,7 +54,7 @@ const whyWorkWithUsData = {
             ]
         },
         {
-            imgSrc: '/images/about-scroll-slider/our-own-production.jpg',
+            imgSrc: '/images/about-scroll-slider/our-own-production.webp',
             items: [
                 {
                     title: 'OUR OWN PRODUCTION',
@@ -69,7 +69,7 @@ const ourToolsData = {
     mainTitle: 'OUR TOOLS',
     slides: [
         {
-            imgSrc: '/images/about-scroll-slider/showrooms.jpg',
+            imgSrc: '/images/about-scroll-slider/showrooms.webp',
             items: [
                 {
                     title: 'SHOWROOMS',
@@ -78,7 +78,7 @@ const ourToolsData = {
             ]
         },
         {
-            imgSrc: '/images/about-scroll-slider/website.jpg',
+            imgSrc: '/images/about-scroll-slider/website.webp',
             items: [
                 {
                     title: 'WEBSITE',
@@ -87,7 +87,7 @@ const ourToolsData = {
             ]
         },
         {
-            imgSrc: '/images/about-scroll-slider/catalogue-covet-house.jpg',
+            imgSrc: '/images/about-scroll-slider/catalogue-covet-house.webp',
             items: [
                 {
                     title: 'CATALOGUES',
@@ -127,10 +127,10 @@ function openContactModal() {
 
 <template>
 
-    <Head title="About Us" />
+    <PageSeoHead title="About Covet House" description="Learn about Covet House, our design brands, showrooms and approach to luxury interior design." />
 
     
-    <VideoHero :video-url-base="videoHeroData.videoUrlBase" :title="videoHeroData.title"
+    <VideoHero :video-url-base="videoHeroData.videoUrlBase" poster-url="/images/about-scroll-slider/tailored-service.webp" :title="videoHeroData.title"
         :subtitle="videoHeroData.subtitle" />
 
     <div class="max-w-5xl mx-auto py-12 px-6 text-justify [text-align-last:center]" id="main-content">
@@ -155,7 +155,7 @@ function openContactModal() {
     </div>
 
     <div class="max-w-full">
-        <img src="/images/logos/full-brands.png" alt="All brands of Covet Group">
+        <img src="/images/logos/full-brands.webp" alt="All brands of Covet Group">
     </div>
 
     <CategorySlider class="mt-6" />

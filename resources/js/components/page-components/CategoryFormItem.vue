@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useForm } from '@inertiajs/vue3';
 import { useGeneralModal } from '@/composables/useGeneralModal';
+import { vLazyImage } from '@/composables/useLazyImage';
 
 const props = defineProps<{
     title: string;
@@ -30,7 +31,7 @@ const submit = () => {
 <template>
     <div class="w-full h-full flex flex-col items-center text-center text-white relative">
 
-        <img :src="imgSrc" :alt="title" loading="lazy" />
+        <img v-lazy-image :data-src="imgSrc" :alt="title" />
 
         <div class="absolute bottom-10 md:bottom-15 left-0 w-full">
             <div class="md:max-w-4/5 max-w-11/12 m-auto">

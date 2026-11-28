@@ -54,8 +54,12 @@ function scrollTo(hash: string) {
     <div v-if="items.length >= 3" class="max-w-full mx-auto bg-black">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-[6px]">
 
-            <a v-for="item in items" :key="item.title" :href="item.anchorHref" class="relative block bg-[#222]" @click.prevent="scrollTo(item.anchorHref)">
-                <img :src="item.imageUrl" :alt="item.altText" loading="lazy" />
+            <a v-for="(item, index) in items" :key="item.title" :href="item.anchorHref"
+                class="relative block aspect-[4/3] overflow-hidden bg-[#222] md:aspect-[4/5]"
+                @click.prevent="scrollTo(item.anchorHref)">
+                <img :src="item.imageUrl" :alt="item.altText" width="840" height="1050"
+                    :loading="index < 3 ? 'eager' : 'lazy'" :fetchpriority="index === 0 ? 'high' : 'auto'"
+                    class="h-full w-full object-cover" />
 
                 <div class="absolute bottom-0 left-0 right-0 h-1/12 bg-gradient-to-t from-black/50 to-transparent">
                 </div>

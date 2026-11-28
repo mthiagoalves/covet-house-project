@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { Head, Link, useForm } from '@inertiajs/vue3';
+import { Link, useForm } from '@inertiajs/vue3';
+import PageSeoHead from '@/components/PageSeoHead.vue';
 import { countries } from '@/data/countries';
 import { hearAboutOptions } from '@/data/hearAboutOptions';
 import CategorySlider from '@/components/page-components/CategorySlider.vue';
@@ -36,34 +37,34 @@ const showrooms = [
     {
         title: 'COVET DOURO',
         address: 'AVENIDA CLUBE DE CAÇADORES, 4604 4515-654 PORTO, PORTUGAL',
-        imgSrc: '/images/contact/covet-douro.jpg',
-        href: '#'
+        imgSrc: '/images/contact/covet-douro.webp',
+        href: '/showrooms'
     },
     {
         title: 'COVET VALLEY',
         address: 'TRAVESSA CLUBE DE CAÇADORES, 301 4420-089 GONDOMAR, PORTUGAL',
-        imgSrc: '/images/contact/covet-valley.jpg',
-        href: '#'
+        imgSrc: '/images/contact/covet-valley.webp',
+        href: '/showrooms'
     },
     {
         title: 'COVET TOWN',
         address: 'RUA DA PORTELINHA 136 4435-571 FÂNZERES, PORTUGAL',
-        imgSrc: '/images/contact/covet-town-experience.jpg',
-        href: '#'
+        imgSrc: '/images/contact/covet-town-experience.webp',
+        href: '/showrooms'
     }
 ];
 </script>
 
 <template>
 
-    <Head title="Contact Us" />
+    <PageSeoHead title="Contact Covet House" description="Contact Covet House for product information, interior design services and showroom enquiries." />
 
     <div class="w-full bg-[#f4f4f4]">
 
         <div class="grid grid-cols-1 lg:grid-cols-2">
 
             <div class="relative h-96 lg:h-auto min-h-full">
-                <img src="/images/contact/ambience-contact.jpg"
+                <img src="/images/contact/ambience-contact.webp"
                     class="absolute inset-0 w-full h-full object-cover object-bottom" alt="Contact Us Covet House" />
             </div>
 

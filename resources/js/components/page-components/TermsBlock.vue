@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { FileText, ChevronDown, ChevronUp } from 'lucide-vue-next';
+import { FileText, ChevronDown } from 'lucide-vue-next';
 
 // 1. Defina a interface para um item de termo
 interface TermItem {

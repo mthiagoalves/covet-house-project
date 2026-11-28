@@ -37,7 +37,7 @@ function openModal() {
     <div class="flex flex-col">
 
         <Link :href="`/products/${product.slug}`" class="block bg-white aspect-square group relative">
-        <img :src="`/images/products/thumbnails/${product.slug}-luxury-piece.jpg`" :alt="`${product.name} our luxury piece`" class="w-full h-full object-contain" loading="lazy" />
+        <img :src="`/images/products/thumbnails/${product.slug}-luxury-piece.webp`" :alt="`${product.name} our luxury piece`" class="w-full h-full object-contain" loading="lazy" />
         </Link>
 
         <div class="text-black p-2 mb-2 flex flex-col justify-between items-center h-20">

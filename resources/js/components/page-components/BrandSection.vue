@@ -35,7 +35,7 @@ const galleryImages = computed(() => {
     }
 
     for (let i = 1; i <= count; i++) {
-        images.push(`/images/brands/slider-ambiences/${props.brand.slug}/ambience-${i}.jpg`);
+        images.push(`/images/brands/slider-ambiences/${props.brand.slug}/ambience-${i}.webp`);
     }
 
     return images;

@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import VideoHeroBrands from '@/components/page-components/VideoHeroBrands.vue';
-import { Head, Link } from '@inertiajs/vue3';
 import { computed } from 'vue';
 import { Swiper, SwiperSlide } from 'swiper/vue';
 import { Autoplay, EffectFade, Navigation, Pagination } from 'swiper/modules';
@@ -10,6 +9,7 @@ import 'swiper/css/effect-fade';
 import 'swiper/css/pagination';
 import BestSellersProducts from '@/components/page-components/BestSellersProducts.vue';
 import { useGeneralModal } from '@/composables/useGeneralModal';
+import PageSeoHead from '@/components/PageSeoHead.vue';
 
 const modules = [Autoplay, EffectFade, Pagination, Navigation];
 
@@ -36,6 +36,30 @@ const props = defineProps<{
     relatedProducts: any[];
 }>();
 
+const brandDescription = computed(() => props.brand.description
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 160));
+const brandSchema = computed(() => [
+    {
+        '@context': 'https://schema.org',
+        '@type': 'Brand',
+        name: props.brand.name,
+        url: props.brand.website || `https://www.covethouse.eu/brands/${props.brand.slug}`,
+        description: brandDescription.value,
+    },
+    {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.covethouse.eu/' },
+            { '@type': 'ListItem', position: 2, name: 'Brands', item: 'https://www.covethouse.eu/brands' },
+            { '@type': 'ListItem', position: 3, name: props.brand.name, item: `https://www.covethouse.eu/brands/${props.brand.slug}` },
+        ],
+    },
+]);
+
 const galleryImages = computed(() => {
     const images = [];
     const count = props.count_images;
@@ -45,7 +69,7 @@ const galleryImages = computed(() => {
     }
 
     for (let i = 1; i <= count; i++) {
-        images.push(`/images/brands/slider-ambiences/${props.brand.slug}/ambience-${i}.jpg`);
+        images.push(`/images/brands/slider-ambiences/${props.brand.slug}/ambience-${i}.webp`);
     }
 
     return images;
@@ -63,10 +87,10 @@ const openDownloadModal = () => {
 
 <template>
 
-    <Head :title="brand.name" />
+    <PageSeoHead :title="brand.name" :description="brandDescription" :schema="brandSchema" />
 
     <div v-if="brand.has_video == true">
-        <VideoHeroBrands :video-url-base="hero.videoUrlBase" :title="hero.title" :subtitle="hero.subtitle" />
+        <VideoHeroBrands :video-url-base="hero.videoUrlBase" :poster-url="`/images/brands/slider-ambiences/${brand.slug}/ambience-1.webp`" :title="hero.title" :subtitle="hero.subtitle" />
     </div>
 
     <section

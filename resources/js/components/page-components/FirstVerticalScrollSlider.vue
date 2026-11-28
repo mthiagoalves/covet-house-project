@@ -53,11 +53,11 @@ defineProps<{
                                 <p class="text-sm text-gray-300">
                                     {{ item.description }}
                                 </p>
-                                <Link v-if="item.title === 'STOCKLIST'" href="/in-stock"
+                                <Link v-if="item.title === 'STOCKLIST'" href="/all-products?in_stock=1"
                                     class="inline-block mt-8 bg-white text-black py-3 px-10 font-semibold tracking-wider hover:bg-gray-200 transition-colors text-sm">
                                 DISCOVER MORE
                                 </Link>
-                                <Link v-else-if="item.title === 'CATALOGUES'" href="/inspirations/catalogues-and-books"
+                                <Link v-else-if="item.title === 'CATALOGUES'" href="/catalogues-and-ebooks"
                                     class="inline-block mt-8 bg-white text-black py-3 px-10 font-semibold tracking-wider hover:bg-gray-200 transition-colors text-sm">
                                 DISCOVER MORE
                                 </Link>

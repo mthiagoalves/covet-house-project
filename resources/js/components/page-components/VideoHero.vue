@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
+import { vLazyVideo } from '@/composables/useLazyVideo';
 
-const { videoUrlBase } = defineProps<{
+const { videoUrlBase, posterUrl } = defineProps<{
     videoUrlBase: string;
+    posterUrl?: string;
     title?: string;
     subtitle?: string;
 }>();
@@ -24,10 +26,10 @@ function toggleMute() {
 <template>
     <div class="video-hero-banner relative w-full overflow-hidden text-white">
 
-        <video ref="videoPlayer" class="absolute inset-0 w-full h-full object-cover z-0" autoplay loop muted playsinline
-            preload="auto">
-            <source :src="desktopVideoUrlMp4" type="video/mp4" media="all and (min-width: 768px)">
-            <source :src="mobileVideoUrl" type="video/mp4" media="(max-width: 767px)">
+        <video v-lazy-video ref="videoPlayer" class="absolute inset-0 w-full h-full object-cover z-0" autoplay loop muted playsinline
+            preload="none" :poster="posterUrl">
+            <source :data-src="desktopVideoUrlMp4" type="video/mp4" media="all and (min-width: 768px)">
+            <source :data-src="mobileVideoUrl" type="video/mp4" media="(max-width: 767px)">
             O seu navegador não suporta a tag de vídeo.
         </video>
 
@@ -39,7 +41,7 @@ function toggleMute() {
                 <span class="text-xs tracking-widest">Scroll</span>
             </a>
             <div class="pb-6 flex flex-col items-center gap-1 pointer-events-none select-none">
-                <img src="/images/icons/phones-white.png " alt="Icon HeadPhones" class="h-10 w-10">
+                <img src="/images/icons/phones-white.webp " alt="Icon HeadPhones" class="h-10 w-10">
                 <span class="text-xs tracking-widest text-center">To enjoy the full experience, <br> turn on your
                     speakers.</span>
             </div>
@@ -48,9 +50,9 @@ function toggleMute() {
         <button @click="toggleMute"
             class="absolute bottom-6 left-10 z-30 w-8 h-8 text-white opacity-70 hover:opacity-100 transition-opacity cursor-pointer"
             aria-label="Toggle mute">
-            <img v-if="isMuted" src="/images/icons/speakers-white-mute.png" class="h-5">
+            <img v-if="isMuted" src="/images/icons/speakers-white-mute.webp" class="h-5">
 
-            <img v-else src="/images/icons/speakers-white.png" class="h-5">
+            <img v-else src="/images/icons/speakers-white.webp" class="h-5">
 
         </button>
 

@@ -24,7 +24,7 @@ defineProps<{
 
 const modules = [Navigation, Autoplay];
 
-const getAmbienceImage = (slug: string) => `/images/products/ambiences/${slug}.jpg`;
+const getAmbienceImage = (slug: string) => `/images/products/ambiences/${slug}.webp`;
 </script>
 
 <template>

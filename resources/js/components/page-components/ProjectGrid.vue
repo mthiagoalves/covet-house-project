@@ -43,7 +43,7 @@ const loadMore = () => {
 
             <Link v-for="project in visibleProjects" :key="project.id" :href="`/projects-houses/${project.slug}`"
                 class="relative group block w-full overflow-hidden bg-gray-100">
-                <img :src="`/images/projects/thumbnails/${project.slug}.jpg`" :alt="project.title"
+                <img :src="`/images/projects/thumbnails/${project.slug}.webp`" :alt="project.title"
                     class="transition-transform duration-1000 group-hover:scale-105" loading="lazy" />
 
                 <div

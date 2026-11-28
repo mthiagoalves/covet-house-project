@@ -1,5 +1,6 @@
 <script setup lang="ts">
-	import { Head, Link, useForm } from '@inertiajs/vue3';
+	import { Link, useForm } from '@inertiajs/vue3';
+	import PageSeoHead from '@/components/PageSeoHead.vue';
 	import { countries } from '@/data/countries';
 	import { industries } from '@/data/industries';
 	import { FileText, MessageCircleQuestionIcon, ShieldCheck } from 'lucide-vue-next';
@@ -348,7 +349,7 @@
 	const inputClass = "w-full bg-white border border-gray-300 py-2 px-2 text-gray-700 placeholder-gray-400 text-xs tracking-wider focus:ring-1 focus:ring-black focus:border-black transition-colors";
 </script>
 <template>
-	<Head title="Customer Service" />
+	<PageSeoHead title="Customer Service" description="Find help with Covet House products, orders, delivery, samples and customer enquiries." />
 		<div class="w-full bg-white">
 			<div class="flex items-center justify-center gap-6 py-8 w-full max-w-7xl mx-auto bg-white">
 				<h1 class="text-2xl md:text-[26px] uppercase tracking-wider">
@@ -430,7 +431,7 @@
 						<div class="flex justify-between">
 							<div class="text-[9px] text-grey-500 text-left leading-tight"> BY CLICKING REQUEST YOU CONFIRM
 								THAT YOU HAVE <br class="hidden md:block">
-								READ AND ACCEPTED OUR <a href="#" class="text-[#bca479]">PRIVACY POLICY</a>.
+								READ AND ACCEPTED OUR <a href="/privacy-policy" class="text-[#bca479]">PRIVACY POLICY</a>.
 							</div>
 							<button type="submit"
 								class="bg-black text-white text-[10px] font-bold py-2 px-10 md:px-18 tracking-widest hover:bg-gray-900 cursor-pointer transition-colors uppercase"

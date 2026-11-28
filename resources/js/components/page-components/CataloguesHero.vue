@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useForm } from '@inertiajs/vue3';
+import { Link, useForm } from '@inertiajs/vue3';
 import { countries } from '@/data/countries';
 import { ref, onMounted, onUnmounted, computed } from 'vue';
 
@@ -52,10 +52,10 @@ onUnmounted(() => {
 const heroStyles = computed(() => {
     return {
         // Se a imagem vier pronta na prop:
-        '--bg-desk': `url('/images/catalogues-and-ebooks/banner-form-top/${props.slug}-banner-top.jpg')`,
+        '--bg-desk': `url('/images/catalogues-and-ebooks/banner-form-top/${props.slug}-banner-top.webp')`,
 
         // OU, se você quiser montar usando o slug como tentou:
-        // '--bg-desk': `url('/images/banners/${props.slug}.jpg')`,
+        // '--bg-desk': `url('/images/banners/${props.slug}.webp')`,
     };
 });
 </script>
@@ -103,8 +103,8 @@ const heroStyles = computed(() => {
                             required>
                         <label for="privacy"
                             class="text-[9px] text-gray-400 leading-tight uppercase tracking-wider cursor-pointer select-none">
-                            I HAVE READ AND ACCEPT YOUR <a href="/privacy-policy"
-                                class="underline hover:text-white transition-colors">PRIVACY POLICY</a>*
+                            I HAVE READ AND ACCEPT YOUR <Link href="/privacy-policy"
+                                class="underline hover:text-white transition-colors">PRIVACY POLICY</Link>*
                         </label>
                     </div>
 
@@ -121,7 +121,7 @@ const heroStyles = computed(() => {
             <div
                 class="md:col-span-5 md:col-start-8 justify-center md:justify-end items-center h-full relative order-1 md:order-2 block md:hidden">
                 <picture>
-                    <img :src="`/images/catalogues-and-ebooks/banner-form-top/${props.slug}-banner-top-m.jpg`" alt="Inspirations Book"
+                    <img :src="`/images/catalogues-and-ebooks/banner-form-top/${props.slug}-banner-top-m.webp`" alt="Inspirations Book"
                         class="object-contain max-h-full w-auto drop-shadow-2xl" />
                 </picture>
             </div>

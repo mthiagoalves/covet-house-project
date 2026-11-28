@@ -20,8 +20,8 @@ const galleryImages = computed(() => {
         const index = i + 1;
         return {
             id: index,
-            src: `/images/catalogues-and-ebooks/${props.slug}/grid/${props.slug}-grid-${index}.jpg`,
-            srcMobile: `/images/catalogues-and-ebooks/${props.slug}/grid/${props.slug}-grid-${index}-m.jpg`,
+            src: `/images/catalogues-and-ebooks/${props.slug}/grid/${props.slug}-grid-${index}.webp`,
+            srcMobile: `/images/catalogues-and-ebooks/${props.slug}/grid/${props.slug}-grid-${index}-m.webp`,
             alt: `${props.slug} gallery page ${index}`
         };
     });

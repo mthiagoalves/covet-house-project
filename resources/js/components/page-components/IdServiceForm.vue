@@ -28,7 +28,7 @@ const inputClass = "w-full bg-transparent border border-gray-200 py-2 px-4 text-
 
         <div class="w-full md:w-1/2 relative group overflow-hidden">
             <Link href="/interior-design-service">
-                <img src="/images/interior-design-service/backformright-id-service-form-new.jpg"
+                <img src="/images/interior-design-service/backformright-id-service-form-new.webp"
                     alt=" DESIGN A LUXURY ROOM OR AN ENTIRE HOUSE WITH US!"
                     class="absolute inset-0 w-full h-full object-cover" />
             </Link>
@@ -96,8 +96,8 @@ const inputClass = "w-full bg-transparent border border-gray-200 py-2 px-4 text-
                 </template>
 
                 <div class="flex items-start justify-between gap-2"><label for="terms" class="text-[10px]"> BY CLICKING
-                        REQUEST YOU CONFIRM THAT YOU HAVE <br class="hidden md:block"> READ AND ACCEPTED OUR <a
-                            class="text-[#bca479]" href="">PRIVACY POLICY.</a></label><button type="submit"
+                        REQUEST YOU CONFIRM THAT YOU HAVE <br class="hidden md:block"> READ AND ACCEPTED OUR <Link
+                            href="/privacy-policy" class="text-[#bca479]">PRIVACY POLICY.</Link></label><button type="submit"
                         class="bg-white text-black py-2 px-10 text-[10px] font-semibold tracking-wider hover:bg-gray-200 transition-colors disabled:opacity-50 cursor-pointer">
                         {{ form.processing ? 'SENDING...' : 'CONTACT US' }}
                     </button></div>

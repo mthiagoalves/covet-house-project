@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useGeneralModal } from '@/composables/useGeneralModal';
-import { Head, Link } from '@inertiajs/vue3';
+import { Link } from '@inertiajs/vue3';
 import {
     Box,
     Clock,
@@ -15,6 +15,8 @@ import {
 import { Controller, Navigation, Thumbs } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/vue';
 import { computed, onUnmounted, ref, watch } from 'vue';
+import { vLazyImage } from '@/composables/useLazyImage';
+import PageSeoHead from '@/components/PageSeoHead.vue';
 
 import BestSellersProducts from '@/components/page-components/BestSellersProducts.vue';
 import CategorySlider from '@/components/page-components/CategorySlider.vue';
@@ -45,7 +47,7 @@ const props = defineProps<{
         // CORRIGIDO: Agora é um Objeto igual ao backend
         finishes: {
             image_count: number;
-            gallery_urls: any[];
+            gallery_urls: string[];
             finishes: Array<{
                 name: string;
                 slug: string;
@@ -58,6 +60,38 @@ const props = defineProps<{
     bestSellersProducts: any[];
 }>();
 
+const plainDescription = computed(() => props.product.description
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 160));
+const productSchema = computed(() => [
+    {
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        name: props.product.name,
+        description: plainDescription.value,
+        image: props.product.finishes.gallery_urls,
+        brand: { '@type': 'Brand', name: props.product.brand.name },
+        offers: {
+            '@type': 'Offer',
+            url: `https://www.covethouse.eu/products/${props.product.slug}`,
+            availability: props.product.has_stock
+                ? 'https://schema.org/InStock'
+                : 'https://schema.org/OutOfStock',
+        },
+    },
+    {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.covethouse.eu/' },
+            { '@type': 'ListItem', position: 2, name: props.product.category.name, item: `https://www.covethouse.eu/category/${props.product.category.slug}` },
+            { '@type': 'ListItem', position: 3, name: props.product.name, item: `https://www.covethouse.eu/products/${props.product.slug}` },
+        ],
+    },
+]);
+
 // --- LÓGICA DE IMAGENS DINÂMICAS ---
 
 // 1. Caminho da PASTA (sem o nome do arquivo)
@@ -67,39 +101,8 @@ const imageFolder = computed(() =>
 
 const finishesData = props.product.finishes;
 
-const galleryImages = computed(() => {
-    const images: string[] = [];
-    const slug = props.product.slug;
-
-    if (!finishesData.finishes) {
-
-        // Pega a contagem geral que o backend calculou
-        const totalImages = finishesData.image_count || 1;
-
-        for (let i = 1; i <= totalImages; i++) {
-            // Mantive a sua extensão .jpg
-            images.push(`${imageFolder.value}/details-slide/${slug}-${i}.jpg`);
-        }
-
-    } else {
-        finishesData.finishes.forEach(finish => {
-            // Loop para cada imagem deste acabamento (1 até image_count)
-            for (let i = 1; i <= finish.image_count; i++) {
-
-                // Acabamento: pixel-cabinet-walnut-1.jpg
-                images.push(`${imageFolder.value}/details-slide/${slug}-${finish.slug}-${i}.jpg`);
-
-
-            }
-        });
-    }
-
-    return images;
-});
-
-
 const getFinishImage = (finishSlug: string) => {
-    return `${imageFolder.value}/finishes/${finishSlug}.jpg`;
+    return `${imageFolder.value}/finishes/${finishSlug}.webp`;
 };
 
 // --- SWIPER LOGIC ---
@@ -135,8 +138,7 @@ const openGetPrice = () => {
     openGeneral({
         title: props.product.name,
         slug: props.product.slug,
-        // Pega a primeira imagem da galeria gerada para o modal
-        imgSrc: galleryImages.value[0],
+        imgSrc: props.product.finishes.gallery_urls[0],
         btnName: 'GET PRICE'
     });
 };
@@ -196,7 +198,12 @@ const hideLightbox = () => {
 
 <template>
 
-    <Head :title="product.name" />
+    <PageSeoHead
+        :title="product.name"
+        :description="plainDescription"
+        :image="product.finishes.gallery_urls[0]"
+        :schema="productSchema"
+    />
 
     <div class="bg-white">
 
@@ -218,7 +225,7 @@ const hideLightbox = () => {
 
                             <SwiperSlide v-for="(img, idx) in product.finishes.gallery_urls" :key="idx"
                                 class="cursor-pointer border border-transparent hover:border-gray-400 transition-colors">
-                                <img :src="img" :alt="`${product.name} view ${idx + 1}`"
+                                <img v-lazy-image :src="idx === 0 ? img : undefined" :data-src="idx === 0 ? undefined : img" :alt="`${product.name} view ${idx + 1}`"
                                     class="w-full h-full object-cover" />
                             </SwiperSlide>
 
@@ -231,7 +238,7 @@ const hideLightbox = () => {
 
                             <SwiperSlide v-for="(img, idx) in product.finishes.gallery_urls" :key="idx"
                                 class="cursor-pointer">
-                                <img :src="img" :alt="product.name" class="w-full h-full object-cover"
+                                <img v-lazy-image :src="idx === 0 ? img : undefined" :data-src="idx === 0 ? undefined : img" :alt="product.name" class="w-full h-full object-cover"
                                     @click="showLightbox(idx)" />
                             </SwiperSlide>
 

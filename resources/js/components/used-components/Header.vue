@@ -246,7 +246,7 @@ const { open: openSearch } = useSearchModal();
                                 <path d='M4 7h16M4 12h16M4 17h16' />
                             </svg>
                         </button>
-                        <Link href="/" class="block"> <img src="/images/header/logo.png" alt="Logo Covet House"
+                        <Link href="/" class="block"> <img src="/images/header/logo.webp" alt="Logo Covet House"
                                 class="w-[167px] h-full">
                         </Link>
                         <button class="hover:text-[#bca479] md:hidden" aria-label="Search" @click="openSearch"> <svg
@@ -293,7 +293,7 @@ const { open: openSearch } = useSearchModal();
                 <div
                     class="h-20 flex items-center justify-between px-4 border-b border-white/10 sticky top-0 bg-[#0e0e0f] z-10">
                     <Link href="/" class="block">
-                        <img src="/images/header/logo.png" alt="Logo Covet House" class="w-[167px] h-full">
+                        <img src="/images/header/logo.webp" alt="Logo Covet House" class="w-[167px] h-full">
                     </Link>
                     <button @click="mobileOpen = false" aria-label="Close menu"
                         class="p-2 hover:bg-white/5 rounded">✕</button>

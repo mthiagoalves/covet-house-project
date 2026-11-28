@@ -67,4 +67,9 @@ class PageController extends Controller
     {
         return Inertia::render('CustomerService');
     }
+
+    public function privacyPolicy()
+    {
+        return Inertia::render('PrivacyPolicy');
+    }
 }
