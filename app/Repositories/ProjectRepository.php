@@ -3,6 +3,7 @@
 namespace App\Repositories;
 
 use App\Models\Project;
+use App\Support\SafeHtml;
 
 class ProjectRepository
 {
@@ -15,7 +16,11 @@ class ProjectRepository
     {
         return Project::select('id', 'title', 'slug', 'subtitle')
             ->orderBy('id', 'desc')
-            ->get();
+            ->get()
+            ->each(function (Project $project) {
+                $project->title = SafeHtml::sanitize($project->title);
+                $project->subtitle = SafeHtml::sanitize($project->subtitle);
+            });
     }
 
     /**
@@ -23,7 +28,7 @@ class ProjectRepository
      */
     public function findBySlug(string $slug)
     {
-        return Project::where('slug', $slug)
+        $project = Project::where('slug', $slug)
             ->with([
                 // 1. Adicionamos o subcategory_id na lista de chaves!
                 'products:id,brand_id,name,slug',
@@ -32,5 +37,11 @@ class ProjectRepository
                 'products.brand:id,name,slug'
             ])
             ->firstOrFail();
+
+        $project->title = SafeHtml::sanitize($project->title);
+        $project->subtitle = SafeHtml::sanitize($project->subtitle);
+        $project->description = SafeHtml::sanitize($project->description);
+
+        return $project;
     }
 }

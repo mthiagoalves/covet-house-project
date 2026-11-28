@@ -581,6 +581,7 @@ class ShowroomController extends Controller
             $heroSlides = [
                 [
                     'url' => "/videos/showrooms/{$slug}",
+                    'poster_url' => "/images/showrooms/{$slug}/{$slug}.webp",
                     'title' => $showroom['name'],
                     'subtitle' => 'SHOWROOM',
                     'slug_form' => 'porto-guide',
@@ -590,6 +591,7 @@ class ShowroomController extends Controller
                 ],
                 [
                     'url' => "/videos/showrooms/virtual-tour-{$slug}",
+                    'poster_url' => "/images/showrooms/{$slug}/virtual-tour-{$slug}.webp",
                     'title' => 'VITUAL TOUR',
                     'subtitle' => '360º',
                     'link_url' => 'https://www.youtube.com/watch?v=q8kllBLg0LQ',
@@ -599,6 +601,7 @@ class ShowroomController extends Controller
             $heroSlides = [
                 [
                     'url' => "/videos/showrooms/{$slug}",
+                    'poster_url' => "/images/showrooms/{$slug}/{$slug}.webp",
                     'title' => $showroom['name'],
                     'subtitle' => 'SHOWROOM',
                     'link_url' => '',

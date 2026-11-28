@@ -6,6 +6,7 @@ use App\Repositories\BrandRepository;
 use App\Repositories\ProductRepository;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Cache;
 use Inertia\Inertia;
 
 class BrandController extends Controller
@@ -31,21 +32,7 @@ class BrandController extends Controller
     {
         return array_map(function ($brand) {
             $slug = $brand['slug'];
-            $imageCount = 0;
-
-            // Caminho: /public/images/brands/slider-ambiences/{slug}/
-            $path = public_path("images/brands/slider-ambiences/{$slug}");
-
-            if (File::exists($path)) {
-                $files = File::files($path);
-
-                // Filtra arquivos: ambience-1.jpg, ambience-2.jpg, etc.
-                $images = array_filter($files, function ($file) {
-                    return preg_match('/^ambience-\d+\.(jpg|jpeg|png|webp)$/i', $file->getFilename());
-                });
-
-                $imageCount = count($images);
-            }
+            $imageCount = $this->countImagesOfTheBrand($slug);
 
             // Fallback: Se não tiver imagens na pasta, definimos 1 para não quebrar (ou usamos placeholder no front)
             $brand['image_count'] = $imageCount > 0 ? $imageCount : 0;
@@ -59,22 +46,17 @@ class BrandController extends Controller
      */
     private function countImagesOfTheBrand($slug)
     {
-        $imageCount = 0;
+        return Cache::remember("brand-image-count:{$slug}", now()->addHour(), function () use ($slug) {
+            $path = public_path("images/brands/slider-ambiences/{$slug}");
 
-        $path = public_path("images/brands/slider-ambiences/{$slug}");
+            if (! File::isDirectory($path)) {
+                return 0;
+            }
 
-        if (File::exists($path)) {
-            $files = File::files($path);
-
-            // Filtra arquivos: ambience-1.jpg, ambience-2.jpg, etc.
-            $images = array_filter($files, function ($file) {
-                return preg_match('/^ambience-\d+\.(jpg|jpeg|png|webp)$/i', $file->getFilename());
-            });
-
-            $imageCount = count($images);
-        }
-
-        return $imageCount;
+            return collect(File::files($path))
+                ->filter(fn ($file) => preg_match('/^ambience-\d+\.(jpg|jpeg|png|webp)$/i', $file->getFilename()))
+                ->count();
+        });
     }
 
     /**
@@ -91,7 +73,7 @@ class BrandController extends Controller
             'pageTitle' => 'Our Brands',
             'brands' => $brandsWithImages,
             'hero' => [
-                'imageUrl' => '/images/banners/brands-hero.jpg',
+                'imageUrl' => '/images/banners/brands-hero.webp',
                 'title' => 'THE <b>COVET HOUSE</b> BRANDS<br/>A CURATED SELECTION OF LUXURY DESIGN',
                 'altText' => 'Covet House Brands'
             ]

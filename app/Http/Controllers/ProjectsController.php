@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Repositories\ProductRepository;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Cache;
 use App\Repositories\ProjectRepository;
 
 
@@ -21,11 +22,9 @@ class ProjectsController extends Controller
     {
         $path = public_path("images/projects/{$slug}");
 
-        if (File::exists($path)) {
-            $files = File::files($path);
-        }
-
-        return count($files);
+        return Cache::remember("project-image-count:{$slug}", now()->addMinutes(15), function () use ($path) {
+            return File::isDirectory($path) ? count(File::files($path)) : 0;
+        });
     }
 
     public function index()

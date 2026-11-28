@@ -4,6 +4,7 @@ namespace App\Repositories;
 
 use App\Models\Brand;
 use App\Models\Product;
+use App\Support\SafeHtml;
 
 class BrandRepository
 {
@@ -17,7 +18,10 @@ class BrandRepository
     {
         return Brand::select('id', 'name', 'slug', 'subtitle', 'has_video', 'description', 'website', 'website_text', 'socials')
             ->orderBy('name', 'asc')
-            ->get();
+            ->get()
+            ->each(function (Brand $brand) {
+                $brand->description = SafeHtml::sanitize($brand->description);
+            });
     }
 
     public function getProductsForBrandPage($brandId)
@@ -35,6 +39,9 @@ class BrandRepository
     public function findBySlug(string $slug)
     {
         // firstOrFail() garante que se o slug não existir, o Laravel retorne um erro 404 automaticamente
-        return Brand::where('slug', $slug)->firstOrFail();
+        $brand = Brand::where('slug', $slug)->firstOrFail();
+        $brand->description = SafeHtml::sanitize($brand->description);
+
+        return $brand;
     }
 }

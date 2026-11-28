@@ -3,6 +3,7 @@
 namespace App\Repositories;
 
 use App\Models\Product;
+use App\Support\SafeHtml;
 use Illuminate\Support\Collection;
 
 class ProductRepository
@@ -68,9 +69,15 @@ class ProductRepository
     /**
      * Retorna a listagem de produtos com a estrutura aninhada perfeita.
      */
-    public function getAllFormatted()
+    public function getAllFormatted(bool $inStock = false)
     {
-        $products = $this->fetchAndFormatToAllProducts(Product::query());
+        $query = Product::query();
+
+        if ($inStock) {
+            $query->where('has_stock', true);
+        }
+
+        $products = $this->fetchAndFormatToAllProducts($query);
 
         return $products->groupBy('category.slug')->map(function ($items, $slug) {
             return [
@@ -140,7 +147,8 @@ class ProductRepository
             'category:id,name,slug',
             'subcategory:id,name,slug',
             'finishes:id,name,slug', // Otimizando a busca de colunas
-            'ambiances' // Traz a relação dos ambientes (incluindo a tabela pivot)
+            'ambiances:id,name,slug,is_active',
+            'ambiances.products:id,name,slug'
         ])
             ->where('slug', $slug)
             ->firstOrFail();
@@ -151,7 +159,7 @@ class ProductRepository
             'name'           => $product->name,
             'slug'           => $product->slug,
             'has_stock'      => $product->has_stock,
-            'description'    => $product->description,
+            'description'    => SafeHtml::sanitize($product->description),
             'dimensions_cm'  => $product->dimensions_cm,
             'dimensions_in'  => $product->dimensions_in,
             'materials_and_finishes' => $product->materials_and_finishes,

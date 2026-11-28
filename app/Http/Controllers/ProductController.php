@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Cache;
 use App\Repositories\ProductRepository;
 
 class ProductController extends Controller
@@ -31,25 +32,19 @@ class ProductController extends Controller
         $productPath = public_path("images/products/{$categorySlug}/{$productSlug}/details-slide/");
         $baseUrl = "/images/products/{$categorySlug}/{$productSlug}/details-slide/";
 
-        $standardImageCount = 0;
-        $files = [];
-        $standardImages = [];
+        $files = Cache::remember(
+            "product-gallery-files:{$categorySlug}:{$productSlug}",
+            now()->addMinutes(15),
+            fn () => File::isDirectory($productPath)
+                ? array_map(fn ($file) => $file->getFilename(), File::files($productPath))
+                : []
+        );
 
-        // 1. Busca os arquivos na pasta apenas uma vez
-        if (File::exists($productPath)) {
-            $files = File::files($productPath);
-
-            $standardImages = array_filter($files, function ($file) use ($productSlug) {
-                return preg_match("/^{$productSlug}-\d+\.(jpg|jpeg|png|webp)$/i", $file->getFilename());
-            });
-
-            // Ordenação Natural: Garante que o arquivo -2 venha antes do -10
-            usort($standardImages, function ($a, $b) {
-                return strnatcmp($a->getFilename(), $b->getFilename());
-            });
-
-            $standardImageCount = count($standardImages);
-        }
+        $standardImages = array_values(array_filter($files, function ($filename) use ($productSlug) {
+            return preg_match("/^{$productSlug}-\d+\.(jpg|jpeg|png|webp)$/i", $filename);
+        }));
+        usort($standardImages, 'strnatcmp');
+        $standardImageCount = count($standardImages);
 
         $galleryUrls = []; // Array que vai para o Vue
 
@@ -58,12 +53,12 @@ class ProductController extends Controller
 
             if ($standardImageCount > 0) {
                 // Preenche com as imagens encontradas (já com a extensão correta)
-                foreach ($standardImages as $file) {
-                    $galleryUrls[] = $baseUrl . $file->getFilename();
+                foreach ($standardImages as $filename) {
+                    $galleryUrls[] = $baseUrl . $filename;
                 }
             } else {
                 // Fallback de segurança caso a pasta do produto esteja vazia
-                $galleryUrls[] = $baseUrl . "{$productSlug}-1.jpg";
+                $galleryUrls[] = $baseUrl . "{$productSlug}-1.webp";
                 $standardImageCount = 1;
             }
 
@@ -83,14 +78,12 @@ class ProductController extends Controller
             $finishImages = [];
 
             if (!empty($files)) {
-                $finishImages = array_filter($files, function ($file) use ($productSlug, $finish) {
-                    return preg_match("/^{$productSlug}-{$finish['slug']}-\d+\.(jpg|jpeg|png|webp)$/i", $file->getFilename());
-                });
+                $finishImages = array_values(array_filter($files, function ($filename) use ($productSlug, $finish) {
+                    return preg_match("/^{$productSlug}-{$finish['slug']}-\d+\.(jpg|jpeg|png|webp)$/i", $filename);
+                }));
 
                 // Ordenação Natural para os acabamentos também
-                usort($finishImages, function ($a, $b) {
-                    return strnatcmp($a->getFilename(), $b->getFilename());
-                });
+                usort($finishImages, 'strnatcmp');
 
                 $count = count($finishImages);
             }
@@ -104,8 +97,8 @@ class ProductController extends Controller
                 ];
 
                 // Adiciona as URLs exatas deste acabamento na fila do slider
-                foreach ($finishImages as $file) {
-                    $galleryUrls[] = $baseUrl . $file->getFilename();
+                foreach ($finishImages as $filename) {
+                    $galleryUrls[] = $baseUrl . $filename;
                 }
 
                 $currentSlideIndex += $count;
@@ -114,7 +107,7 @@ class ProductController extends Controller
 
         // Fallback final: se tiver acabamento mas as fotos não subiram
         if (empty($galleryUrls)) {
-            $galleryUrls[] = $baseUrl . "{$productSlug}-1.jpg";
+            $galleryUrls[] = $baseUrl . "{$productSlug}-1.webp";
         }
 
         return [
@@ -128,9 +121,9 @@ class ProductController extends Controller
      * Mostra 'All Products'
      * Rota: /all-products
      */
-    public function allProducts()
+    public function allProducts(Request $request)
     {
-        $allProducts = $this->productRepository->getAllFormatted();
+        $allProducts = $this->productRepository->getAllFormatted($request->boolean('in_stock'));
 
         return Inertia::render('products/Index', [
             'pageTitle' => 'All Products',
