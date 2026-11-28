@@ -110,6 +110,25 @@ const categoryMenuSubcategories: Record<string, string[]> = {
     bathrooms: ['bathtubs', 'freestanding', 'washbasins'],
     rugs: ['all-rugs'],
 };
+const kidsBestSellerOrder = [
+    'mr-bunny-bed',
+    'bun-van-bed',
+    'sky-one-plane-bed',
+    'cloud-bed',
+    'fantasy-air-balloon-crib-bed-sofa',
+    'cloud-cradle',
+    'rocky-rocket-armchair',
+    'pixie-office-chair',
+    'bonbon-chair',
+    'tinkerbell-suspension-chair',
+    'puzzled-bookcase',
+    'bubble-gum-gym',
+    'mogli-slide',
+    'marshmallow-activity-ii-table',
+    'bunny-floor-mirror',
+    'cloud-lamp',
+];
+const kidsCatalogFormAfter = new Set(['rocky-rocket-armchair', 'bunny-floor-mirror']);
 const INITIAL_COUNT = 6;
 const visibleCounts = ref<Record<string, number>>({});
 
@@ -127,8 +146,24 @@ function loadMore(groupSlug: string) {
     }
 }
 
+function getKidsCatalogFormData(productSlug: string): FormCardData {
+    return {
+        ...formCardToInject,
+        id: `kids-catalogue-after-${productSlug}`,
+    };
+}
+
 const bestSellers = computed(() => {
-    if (props.category || !props.productGroups) return [];
+    if (!props.productGroups) return [];
+    if (props.category?.slug === 'kids') {
+        const products = props.productGroups.flatMap(group =>
+            group.products.filter(item => item.type === 'product' && item.is_best_seller)
+        );
+
+        return Array.from(new Map(products.map(product => [product.id, product])).values())
+            .sort((a, b) => kidsBestSellerOrder.indexOf(a.slug) - kidsBestSellerOrder.indexOf(b.slug));
+    }
+    if (props.category) return [];
 
     const products = props.productGroups.flatMap(group =>
         group.products.filter(item => item.type === 'product' && item.is_best_seller === true)
@@ -138,7 +173,7 @@ const bestSellers = computed(() => {
 });
 
 const displayGroups = computed(() => {
-    if (!props.productGroups) return [];
+    if (!props.productGroups || props.category?.slug === 'kids') return [];
 
     return props.productGroups.map(group => {
 
@@ -198,7 +233,7 @@ const menuItems = computed(() => {
         <AnchorMenu :items="menuItems" />
         <div class="max-w-full mx-auto p-1 text-center">
             <h1 class="sr-only">{{ pageTitle }}</h1>
-            <section v-if="!category && bestSellers.length" id="best-sellers"
+            <section v-if="(!category || category.slug === 'kids') && bestSellers.length" id="best-sellers"
                 class="scroll-mt-[72px] md:scroll-mt-[108px] mb-4">
                 <h2 class="text-xl uppercase font-light text-black my-4 tracking-widest">
                     BEST SELLERS
@@ -206,7 +241,11 @@ const menuItems = computed(() => {
 
                 <div class="grid grid-cols-2 md:grid-cols-3 gap-1">
                     <template v-for="item in bestSellers" :key="'bs-' + item.id">
-                        <ProductCard :product="item" />
+                        <ProductCard :product="item" :enable-hover-image="category?.slug === 'kids'" />
+                        <ProductFormCard
+                            v-if="category?.slug === 'kids' && kidsCatalogFormAfter.has(item.slug)"
+                            :form-data="getKidsCatalogFormData(item.slug)"
+                        />
                     </template>
                 </div>
             </section>
@@ -222,7 +261,7 @@ const menuItems = computed(() => {
 
                         <template v-for="item in group.products" :key="item.id">
 
-                            <ProductCard v-if="item.type === 'product'" :product="item" />
+                            <ProductCard v-if="item.type === 'product'" :product="item" :enable-hover-image="category?.slug === 'kids'" />
 
                             <ProductFormCard v-else-if="item.type === 'form'" :form-data="item" />
                         </template>
@@ -242,7 +281,7 @@ const menuItems = computed(() => {
                 </section>
             </div>
 
-            <div v-else>
+            <div v-else-if="!bestSellers.length">
                 <p class="text-gray-500">No products found.</p>
             </div>
 
