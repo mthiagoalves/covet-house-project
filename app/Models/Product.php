@@ -24,6 +24,7 @@ class Product extends Model
         'is_new',
         'has_stock',
         'is_best_seller',
+        'kids_category',
         'show_on_brand_page'
     ];
 
@@ -31,6 +32,7 @@ class Product extends Model
         'is_new'         => 'boolean',
         'has_stock'      => 'boolean',
         'is_best_seller' => 'boolean',
+        'kids_category'  => 'boolean',
         'show_on_brand_page' => 'boolean',
         'dimensions_cm'  => 'array',
         'dimensions_in'  => 'array',

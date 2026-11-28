@@ -119,9 +119,15 @@ class ProductRepository
     public function getGroupedBySubcategory(string $categorySlug)
     {
         // 1. Primeiro montamos a query filtrando SOMENTE a categoria desejada
-        $query = Product::whereHas('category', function ($q) use ($categorySlug) {
-            $q->where('slug', $categorySlug);
-        });
+        $query = Product::query();
+
+        if ($categorySlug === 'kids') {
+            $query->where('kids_category', true);
+        } else {
+            $query->whereHas('category', function ($q) use ($categorySlug) {
+                $q->where('slug', $categorySlug);
+            });
+        }
 
         // 2. Passamos essa query filtrada para a sua função DRY formadora
         $products = $this->fetchAndFormatToCategories($query);

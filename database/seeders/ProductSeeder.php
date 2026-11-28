@@ -15080,6 +15080,10 @@ class ProductSeeder extends Seeder
             'Sapphire Mirror', 'Valencia Rug', 'Oslo', 'Mermaid', 'Jute Rug', 'Sugar Rug', 'Cell Rug',
             'Heron Rug', 'White Garden Rug', 'Imperial Snake Rug',
         ];
+        $kidsCategoryNames = [
+            'Rocky Rocket Armchair', 'Pixie Office Chair', 'Bonbon Chair',
+            'Puzzled Bookcase', 'Bunny Floor Mirror', 'Cloud Lamp',
+        ];
 
         // 3. Varremos o seu array e montamos o formato que o banco de dados entende (Foreign Keys)
         foreach ($mockProducts as $key => $item) {
@@ -15122,6 +15126,8 @@ class ProductSeeder extends Seeder
                     'has_stock' => $item['has_stock'] ?? false,
                     'is_best_seller' => ($item['is_best_seller'] ?? false)
                         || in_array($item['name'], $bestSellerNames, true),
+                    'kids_category' => ($item['category']['slug'] ?? null) === 'kids'
+                        || in_array($item['name'], $kidsCategoryNames, true),
                     'created_at' => $now,
                     'updated_at' => $now,
                 ];
@@ -15139,7 +15145,7 @@ class ProductSeeder extends Seeder
                     'brand_id', 'category_id', 'subcategory_id', 'type', 'name', 'description',
                     'dimensions_cm', 'dimensions_in', 'materials_and_finishes',
                     'visible_in_all_products', 'show_on_brand_page', 'is_new', 'has_stock',
-                    'is_best_seller', 'updated_at',
+                    'is_best_seller', 'kids_category', 'updated_at',
                 ]
             );
             $this->command->info(count($productsToInsert) . ' produtos inseridos/atualizados com sucesso!');
