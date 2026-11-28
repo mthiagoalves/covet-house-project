@@ -93,7 +93,23 @@ const staticMenuItems = [
         altText: 'Elegant bathroom furniture and accessories - enhance your bathroom with Covet House`s sophisticated designs.',
         anchorHref: '#bathrooms'
     },
+    {
+        title: 'Rugs',
+        subtitle: 'Explore rugs designed to bring texture and character to every room.',
+        imageUrl: '/images/anchor-menu/rugs.webp',
+        altText: 'Designer rugs from Covet House, crafted to bring texture and character to your interiors.',
+        anchorHref: '#rugs'
+    },
 ];
+const categoryMenuSubcategories: Record<string, string[]> = {
+    casegoods: ['sideboards', 'consoles', 'mirrors', 'cabinets', 'bookcases', 'screens'],
+    seating: ['armchairs', 'sofas', 'dining-chairs', 'dining-chair'],
+    tables: ['center-tables', 'dining-tables', 'side-tables', 'desks', 'nightstands', 'other-tables'],
+    lighting: ['suspension-lamps', 'chandeliers', 'pendants', 'wall-lamps', 'table-lamps', 'floor-lamps'],
+    kids: ['beds', 'seating', 'storage', 'play-and-learn', 'mirrors', 'rugs'],
+    bathrooms: ['bathtubs', 'freestanding', 'washbasins'],
+    rugs: ['all-rugs'],
+};
 const INITIAL_COUNT = 6;
 const visibleCounts = ref<Record<string, number>>({});
 
@@ -155,15 +171,10 @@ const displayGroups = computed(() => {
 
 const menuItems = computed(() => {
     if (props.category && props.productGroups) {
-
-        const excludedSlugs = [
-            'bar-chairs',
-            'counter-stool',
-            'stools-and-benches',
-        ];
+        const allowedSubcategories = categoryMenuSubcategories[props.category.slug] ?? [];
 
         return props.productGroups
-            .filter(group => !excludedSlugs.includes(group.category_slug))
+            .filter(group => allowedSubcategories.includes(group.category_slug))
             .map(group => ({
                 title: group.category_name,
                 subtitle: `${group.products.length} PRODUCTS`,

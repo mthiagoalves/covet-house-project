@@ -15061,9 +15061,36 @@ class ProductSeeder extends Seeder
         $productsToInsert = [];
         $seenProductSlugs = [];
         $now = now(); // Pega a data atual para o created_at e updated_at
+        $bestSellerNames = [
+            'Heritage Sideboard', 'Lapiaz Sideboard', 'Diamond Emerald Sideboard', 'Lapiaz Console',
+            'Newton console', 'Monochrome Console', 'Pixel Cabinet', 'Glance Mirror',
+            'Imperfectio Armchair', 'Angra Armchair', 'Imperfectio Sofa', 'Angra sofa', 'Thomson Sofa',
+            'Wales Sofa', 'Nº11 Dining Chair', 'Charla Dining Chair', 'Galea Bar Chair',
+            'Navarra Center Table', 'Eden Gold Center Table', 'Sequoia Center Table', 'Empire Dining Table',
+            'Fortuna Dining Table', 'Metamorphosis Dining Table', 'Algerone Rectangular Dining Table',
+            'Agra Dining Table', 'Bertoia Dining Table', 'Horus Suspension Lamp', 'Matheny Round Suspension',
+            'Coltrane Suspension Lamp', 'Supernova Chandelier', 'Waterfall Pendant Lamp', 'Empire Wall Lamp',
+            'Galliano II Wall Lamp', 'Brubeck XL Wall Lamp', 'Sinatra Floor Lamp',
+            'Mr. Bunny Bed', 'Bun Van Bed', 'SKY ONE PLANE BED', 'Cloud Bed',
+            'Fantasy Air Balloon Crib / Bed / Sofa', 'Cloud Cradle', 'Rocky Rocket Armchair', 'Pixie Office Chair',
+            'Bonbon Chair', 'Tinkerbell Suspension Chair', 'Puzzled Bookcase', 'Bubble Gum Gym', 'Mogli Slide',
+            'Marshmallow Activity II Table', 'Bunny Floor Mirror', 'Cloud Lamp', 'Cloud Lamp Big',
+            'Diamond Bathtub', 'Newton Bathtub', 'Newton Freestanding', 'Lapiaz Freestanding',
+            'Symphony Freestanding', 'Petra Washbasin', 'MECCA VANITY CABINET',
+            'Sapphire Mirror', 'Valencia Rug', 'Oslo', 'Mermaid', 'Jute Rug', 'Sugar Rug', 'Cell Rug',
+            'Heron Rug', 'White Garden Rug', 'Imperial Snake Rug',
+        ];
 
         // 3. Varremos o seu array e montamos o formato que o banco de dados entende (Foreign Keys)
         foreach ($mockProducts as $key => $item) {
+
+            if (($item['category']['subcategory']['slug'] ?? null) === 'rugs') {
+                $item['category'] = [
+                    'name' => 'Rugs',
+                    'slug' => 'rugs',
+                    'subcategory' => ['name' => 'All Rugs', 'slug' => 'all-rugs'],
+                ];
+            }
 
             if (isset($seenProductSlugs[$item['slug']])) {
                 $this->command->warn("Produto '{$item['name']}' ignorado: slug '{$item['slug']}' duplicado no seed.");
@@ -15093,7 +15120,8 @@ class ProductSeeder extends Seeder
                     'show_on_brand_page' => $item['show_on_brand_page'] ?? false,
                     'is_new' => $item['is_new'] ?? false,
                     'has_stock' => $item['has_stock'] ?? false,
-                    'is_best_seller' => $item['is_best_seller'] ?? false,
+                    'is_best_seller' => ($item['is_best_seller'] ?? false)
+                        || in_array($item['name'], $bestSellerNames, true),
                     'created_at' => $now,
                     'updated_at' => $now,
                 ];

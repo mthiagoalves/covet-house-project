@@ -5,7 +5,6 @@ namespace Database\Seeders;
 use App\Models\Category;
 use App\Models\Subcategory;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Carbon;
 
 class SubcategorySeeder extends Seeder
 {
@@ -63,32 +62,25 @@ class SubcategorySeeder extends Seeder
             ],
             'accessories' => [
                 ['name' => 'Rugs', 'slug' => 'rugs']
-            ]
+            ],
+            'rugs' => [
+                ['name' => 'All Rugs', 'slug' => 'all-rugs'],
+            ],
         ];
 
         $categories = Category::whereIn('slug', array_keys($data))->get()->keyBy('slug');
 
-        $subcategoriesToInsert = [];
-        $now = Carbon::now();
         foreach ($data as $categorySlug => $subcategories) {
             if ($categories->has($categorySlug)) {
                 $categoryId = $categories->get($categorySlug)->id;
 
                 foreach ($subcategories as $sub) {
-                    $subcategoriesToInsert[] = [
-                        'category_id' => $categoryId,
-                        'name'        => $sub['name'],
-                        'slug'        => $sub['slug'],
-                        'created_at'  => $now,
-                        'updated_at'  => $now,
-                    ];
+                    Subcategory::updateOrCreate(
+                        ['category_id' => $categoryId, 'slug' => $sub['slug']],
+                        ['name' => $sub['name']]
+                    );
                 }
             }
-        }
-
-        // 4. QUERY 2: Insere tudo no banco de dados de uma vez só!
-        if (!empty($subcategoriesToInsert)) {
-            Subcategory::insert($subcategoriesToInsert);
         }
     }
 }

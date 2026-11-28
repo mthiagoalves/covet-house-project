@@ -20,12 +20,13 @@ class CategorySeeder extends Seeder
             ['name' => 'Lighting', 'slug' => 'lighting'],
             ['name' => 'Kids', 'slug' => 'kids'],
             ['name' => 'Bathrooms', 'slug' => 'bathrooms'],
+            ['name' => 'Rugs', 'slug' => 'rugs'],
             ['name' => 'Accessories', 'slug' => 'accessories'],
             ['name' => 'Hardware', 'slug' => 'hardware'],
         ];
 
         foreach ($categories as $category) {
-            Category::create($category);
+            Category::updateOrCreate(['slug' => $category['slug']], ['name' => $category['name']]);
         }
     }
 }

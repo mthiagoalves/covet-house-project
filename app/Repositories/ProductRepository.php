@@ -127,9 +127,19 @@ class ProductRepository
         $products = $this->fetchAndFormatToCategories($query);
 
         // 3. Agrupa pela subcategoria e formata para o Vue
-        return $products->groupBy('category.subcategory.slug')->map(function ($items, $slug) {
+        $barCounterStoolSlugs = ['bar-chairs', 'bar-stool', 'counter-stool'];
+
+        return $products->groupBy(function ($product) use ($barCounterStoolSlugs) {
+            $subcategorySlug = $product['category']['subcategory']['slug'] ?? '';
+
+            return in_array($subcategorySlug, $barCounterStoolSlugs, true)
+                ? 'bar-counter-stools'
+                : $subcategorySlug;
+        })->map(function ($items, $slug) {
             return [
-                'category_name' => $items->first()['category']['subcategory']['name'] ?? '',
+                'category_name' => $slug === 'bar-counter-stools'
+                    ? 'Bar Counter Stools'
+                    : ($items->first()['category']['subcategory']['name'] ?? ''),
                 'category_slug' => $slug,
                 'products'      => $items->values()->toArray(),
             ];
