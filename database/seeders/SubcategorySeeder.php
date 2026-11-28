@@ -25,6 +25,7 @@ class SubcategorySeeder extends Seeder
                 ['name' => 'Sofas', 'slug' => 'sofas'],
                 ['name' => 'Dining Chairs', 'slug' => 'dining-chairs'],
                 ['name' => 'Bar Chairs', 'slug' => 'bar-chairs'],
+                ['name' => 'Bar Stool', 'slug' => 'bar-stool'],
                 ['name' => 'Counter Stool', 'slug' => 'counter-stool'],
                 ['name' => 'Stool and Benches', 'slug' => 'stool-and-benches'],
                 ['name' => 'Other Seating', 'slug' => 'other-seating'],
@@ -57,8 +58,11 @@ class SubcategorySeeder extends Seeder
             ],
             'bathrooms' => [
                 ['name' => 'Bathtubs', 'slug' => 'bathtubs'],
-                ['name' => 'Free-standing', 'slug' => 'free-standing'],
+                ['name' => 'Freestanding', 'slug' => 'freestanding'],
                 ['name' => 'Washbasins', 'slug' => 'washbasins'],
+            ],
+            'accessories' => [
+                ['name' => 'Rugs', 'slug' => 'rugs']
             ]
         ];
 

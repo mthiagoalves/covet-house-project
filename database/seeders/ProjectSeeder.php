@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Project;
+use App\Models\Product;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -65,7 +66,16 @@ class ProjectSeeder extends Seeder
         ];
 
         foreach ($projects as $project) {
-            Project::create($project);
+            Project::updateOrCreate(['slug' => $project['slug']], $project);
+        }
+
+        // Keep one explicit product/project relation in the local sample data
+        // so the pivot is exercised before the full catalog import is added.
+        $sampleProject = Project::where('slug', 'playground-holidays')->first();
+        $sampleProduct = Product::where('slug', 'pixel-cabinet')->first();
+
+        if ($sampleProject && $sampleProduct) {
+            $sampleProject->products()->syncWithoutDetaching([$sampleProduct->id]);
         }
     }
 }

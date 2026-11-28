@@ -49,5 +49,16 @@ class FinishSeeder extends Seeder
                 ]
             );
         }
+
+        $demoProduct = Product::where('slug', 'pixel-cabinet')->first();
+        if ($demoProduct) {
+            $finishSlugs = [
+                'standard', 'walnut-wood', 'oak-wood', 'polished-brass', 'brushed-brass',
+                'copper', 'nero-marquina-marble', 'carrara-marble', 'gold-plated', 'black', 'white',
+            ];
+
+            $finishIds = Finish::whereIn('slug', $finishSlugs)->pluck('finishes.id');
+            $demoProduct->finishes()->syncWithoutDetaching($finishIds);
+        }
     }
 }

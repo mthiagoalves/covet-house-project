@@ -16,9 +16,9 @@ class DatabaseSeeder extends Seeder
             SubcategorySeeder::class,
             BrandSeeder::class,
             ProductSeeder::class,
+            FinishSeeder::class,
             AmbianceSeeder::class,
             CatalogueSeeder::class,
-            FinishSeeder::class,
             ProjectSeeder::class,
             ShowroomSeeder::class,
         ]);
