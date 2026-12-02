@@ -127,8 +127,7 @@ const modules = [Navigation];
                         </Link>
                         <form @submit.prevent="submit(forms[index], slide.formPostUrl)" class="w-9/12 mx-auto">
                             <label class="mb-2 flex items-start gap-2 text-left text-[10px] text-white">
-                                <input v-model="forms[index].privacy_policy" type="checkbox" required class="mt-0.5">
-                                <span>I agree to the <Link href="/privacy-policy" class="underline">Privacy Policy</Link>.</span>
+                                <input v-model="forms[index].privacy_policy" type="checkbox" checked required class="mt-0.5 hidden">
                             </label>
                             <div class="flex items-center bg-[#333333] border border-white p-1">
                                 <input type="email" v-model="forms[index].email"
