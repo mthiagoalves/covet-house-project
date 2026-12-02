@@ -126,8 +126,12 @@ class BlogTest extends TestCase
             'post_name' => 'no-image-story', 'post_type' => 'post', 'post_password' => '', 'guid' => '',
         ]);
 
-        $this->artisan('blog:import-wp', ['--slug' => 'imported-design-story'])->assertExitCode(0);
-        $this->artisan('blog:import-wp', ['--slug' => 'imported-design-story'])->assertExitCode(0);
+        $this->assertSame(2, DB::connection('mysql_external')->table('posts')->count());
+        $this->assertSame(1, DB::connection('mysql_external')->table('posts')->where('post_name', 'imported-design-story')->count());
+        $this->artisan('blog:import-wp', ['--slug' => 'imported-design-story'])
+            ->expectsOutputToContain('Imported or updated 1 blog post(s).')->assertExitCode(0);
+        $this->artisan('blog:import-wp', ['--slug' => 'imported-design-story'])
+            ->expectsOutputToContain('Imported or updated 1 blog post(s).')->assertExitCode(0);
 
         $this->assertDatabaseCount('blog_posts', 1);
         $post = BlogPost::firstOrFail();

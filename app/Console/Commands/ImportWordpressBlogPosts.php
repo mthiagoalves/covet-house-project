@@ -20,7 +20,8 @@ class ImportWordpressBlogPosts extends Command
 
     public function handle(): int
     {
-        $connectionName = $this->findSourceConnection();
+        $slug = trim((string) $this->option('slug'));
+        $connectionName = $this->findSourceConnection($slug);
         if (! $connectionName) {
             $this->error('Could not connect to mysql_external or mysql_wp_local, or neither database contains published WordPress posts.');
 
@@ -30,7 +31,6 @@ class ImportWordpressBlogPosts extends Command
         $connection = DB::connection($connectionName);
         $chunkSize = max(1, min((int) $this->option('chunk'), 1000));
         $limit = $this->option('limit') !== null ? max(1, (int) $this->option('limit')) : null;
-        $slug = trim((string) $this->option('slug'));
 
         $this->info("Reading WordPress posts from {$connectionName} in batches of {$chunkSize}.");
 
@@ -69,13 +69,17 @@ class ImportWordpressBlogPosts extends Command
         return self::SUCCESS;
     }
 
-    private function findSourceConnection(): ?string
+    private function findSourceConnection(string $slug = ''): ?string
     {
         $candidates = [];
         foreach (['mysql_external', 'mysql_wp_local'] as $name) {
             try {
-                $count = DB::connection($name)->table('posts')->where('post_type', 'post')
-                    ->where('post_status', 'publish')->where('post_password', '')->count();
+                $query = DB::connection($name)->table('posts')->where('post_type', 'post')
+                    ->where('post_status', 'publish')->where('post_password', '');
+                if ($slug !== '') {
+                    $query->where('post_name', $slug);
+                }
+                $count = $query->count();
                 if ($count > 0) {
                     $candidates[$name] = $count;
                 }
