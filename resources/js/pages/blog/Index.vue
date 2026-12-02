@@ -1,14 +1,16 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { Link } from '@inertiajs/vue3';
+import BlogLayout from '@/layouts/BlogLayout.vue';
 import PageSeoHead from '@/components/PageSeoHead.vue';
 import CatalogueLeadBannerForm from '@/components/shared/CatalogueLeadBannerForm.vue';
 import BlogCategoryAnchorGrid from '@/components/blog/BlogCategoryAnchorGrid.vue';
 import BlogEditorsPickGrid from '@/components/blog/BlogEditorsPickGrid.vue';
-import BlogHeader from '@/components/blog/BlogHeader.vue';
 import BlogHeroSlider from '@/components/blog/BlogHeroSlider.vue';
 import BlogLatestArticlesSlider from '@/components/blog/BlogLatestArticlesSlider.vue';
 import type { BlogArticle, BlogPagination } from '@/types/blog';
+
+defineOptions({ layout: BlogLayout });
 
 const props = defineProps<{
     featuredPosts: BlogArticle[];
@@ -40,7 +42,6 @@ const blogSchema = computed(() => ({
 <template>
     <PageSeoHead title="Covet House Blog | Interior Design & Architecture" description="Discover the latest Covet House stories on luxury interior design, architecture, lifestyle, rooms and creative people." image="/images/homepage/category-grid/living-rooms.webp" :schema="blogSchema" />
     <CatalogueLeadBannerForm />
-    <BlogHeader :categories="categories" :filters="filters" />
     <main>
         <h1 class="sr-only">Covet House Blog — Interior Design, Architecture and Lifestyle</h1>
         <BlogHeroSlider v-if="!isFiltered" :posts="featuredPosts" />

@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import PageSeoHead from '@/components/PageSeoHead.vue';
-import BlogHeader from '@/components/blog/BlogHeader.vue';
+import BlogLayout from '@/layouts/BlogLayout.vue';
 import { Link } from '@inertiajs/vue3';
 import type { BlogArticle, BlogPost } from '@/types/blog';
 
 defineProps<{ post: BlogPost; relatedPosts: BlogArticle[] }>();
+defineOptions({ layout: BlogLayout });
 function fallbackImage(event: Event): void { (event.target as HTMLImageElement).src = '/images/homepage/category-grid/living-rooms.webp'; }
 function formatDate(date: string | null): string {
     return date ? new Intl.DateTimeFormat('en', { year: 'numeric', month: 'long', day: 'numeric' }).format(new Date(date)) : '';
@@ -13,7 +14,6 @@ function formatDate(date: string | null): string {
 
 <template>
     <PageSeoHead :title="post.meta_title || `${post.title} | Covet House Blog`" :description="post.meta_description || post.excerpt || post.subtitle || post.title" :image="post.featured_image" :schema="{ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.title, description: post.meta_description || post.excerpt, image: [post.featured_image, ...(post.gallery_images || [])], datePublished: post.published_at, author: { '@type': 'Organization', name: post.author_name }, mainEntityOfPage: `https://www.covethouse.eu/blog/${post.slug}` }" />
-    <BlogHeader :categories="[]" :filters="{ search: '', category: '' }" />
     <main>
         <article>
             <header class="mx-auto max-w-4xl px-4 pb-8 pt-8 text-center sm:pb-12 sm:pt-12">

@@ -66,6 +66,27 @@ class BlogTest extends TestCase
         $this->get('/blog/missing-blog-story')->assertNotFound();
     }
 
+    public function test_blog_uses_its_own_layout_and_other_public_pages_keep_their_routes(): void
+    {
+        $this->get('/')->assertOk()->assertInertia(fn (Assert $page) => $page->component('Homepage'));
+        $this->get('/inspirations')->assertOk()->assertInertia(fn (Assert $page) => $page->component('Inspirations/Index'));
+        $this->get('/all-products')->assertOk()->assertInertia(fn (Assert $page) => $page->component('products/Index'));
+
+        $layout = file_get_contents(resource_path('js/layouts/BlogLayout.vue'));
+        $indexPage = file_get_contents(resource_path('js/pages/blog/Index.vue'));
+        $showPage = file_get_contents(resource_path('js/pages/blog/Show.vue'));
+
+        $this->assertIsString($layout);
+        $this->assertIsString($indexPage);
+        $this->assertIsString($showPage);
+        $this->assertStringContainsString('<BlogHeader', $layout);
+        $this->assertStringContainsString('<Footer', $layout);
+        $this->assertStringContainsString('layout: BlogLayout', $indexPage);
+        $this->assertStringContainsString('layout: BlogLayout', $showPage);
+        $this->assertStringNotContainsString('<BlogHeader', $indexPage);
+        $this->assertStringNotContainsString('<BlogHeader', $showPage);
+    }
+
     public function test_global_product_search_returns_real_matching_products(): void
     {
         $brand = Brand::create(['name' => 'Boca do Lobo', 'slug' => 'boca-do-lobo']);
