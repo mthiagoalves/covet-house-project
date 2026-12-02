@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
+use App\Models\Product;
 use App\Repositories\CategoryRepository;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -114,6 +115,32 @@ class ProductController extends Controller
             'finishes'     => $processedFinishes,
             'gallery_urls' => $galleryUrls // <--- Novo dado para o Front
         ];
+    }
+
+    public function search(Request $request)
+    {
+        $validated = $request->validate(['q' => ['required', 'string', 'min:2', 'max:100']]);
+        $term = addcslashes(trim($validated['q']), '%_\\');
+
+        $products = Product::query()
+            ->select(['id', 'brand_id', 'name', 'slug'])
+            ->with('brand:id,name,slug')
+            ->where(fn ($query) => $query
+                ->where('name', 'like', "%{$term}%")
+                ->orWhere('slug', 'like', "%{$term}%"))
+            ->orderBy('name')
+            ->limit(8)
+            ->get()
+            ->map(fn (Product $product) => [
+                'id' => $product->id,
+                'name' => $product->name,
+                'slug' => $product->slug,
+                'brand' => $product->brand?->name,
+                'image' => "/images/products/thumbnails/{$product->slug}-luxury-piece.webp",
+                'url' => "/products/{$product->slug}",
+            ]);
+
+        return response()->json(['data' => $products]);
     }
 
 

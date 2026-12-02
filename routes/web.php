@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\BrandController;
+use App\Http\Controllers\BlogController;
 use App\Http\Controllers\CatalogueAndEbooksController;
 use App\Http\Controllers\FormController;
 use App\Http\Controllers\PageController;
@@ -18,6 +19,8 @@ Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
 Route::get('/all-products', [ProductController::class, 'allProducts'])->name('products.index');
 
 Route::get('/new-products', [ProductController::class, 'newProducts'])->name('products.new');
+
+Route::get('/products/search', [ProductController::class, 'search'])->middleware('throttle:60,1')->name('products.search');
 
 Route::get('/category/{slug}', [ProductController::class, 'category'])->name('products.category');
 
@@ -59,6 +62,11 @@ Route::prefix('projects-houses')->name('projects-houses.')->group(function () {
     Route::get('/', [ProjectsController::class, 'index'])->name('index');
 
     Route::get('/{slug}', [ProjectsController::class, 'show'])->name('show');
+});
+
+Route::prefix('blog')->name('blog.')->controller(BlogController::class)->group(function () {
+    Route::get('/', 'index')->name('index');
+    Route::get('/{slug}', 'show')->name('show');
 });
 
 Route::get('/thank-you-page', function () {
