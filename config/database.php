@@ -16,7 +16,7 @@ return [
     |
     */
 
-    'default' => env('DB_CONNECTION', 'sqlite'),
+    'default' => env('DB_CONNECTION', 'mysql'),
 
     /*
     |--------------------------------------------------------------------------
@@ -59,6 +59,46 @@ return [
             'engine' => null,
             'options' => extension_loaded('pdo_mysql') ? array_filter([
                 PDO::MYSQL_ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
+            ]) : [],
+        ],
+
+        'mysql_external' => [
+            'driver' => env('DB_WORDPRESS_CONNECTION', 'mysql'),
+            'url' => env('DB_WORDPRESS_URL'),
+            'host' => env('DB_WORDPRESS_HOST', '127.0.0.1'),
+            'port' => env('DB_WORDPRESS_PORT', '3306'),
+            'database' => env('DB_WORDPRESS_DATABASE', 'covethouse_inspirations_local'),
+            'username' => env('DB_WORDPRESS_USERNAME', env('DB_USERNAME', 'root')),
+            'password' => env('DB_WORDPRESS_PASSWORD', env('DB_PASSWORD', '')),
+            'unix_socket' => env('DB_WORDPRESS_SOCKET', ''),
+            'charset' => env('DB_WORDPRESS_CHARSET', 'utf8mb4'),
+            'collation' => env('DB_WORDPRESS_COLLATION', 'utf8mb4_unicode_ci'),
+            'prefix' => env('DB_WORDPRESS_PREFIX', 'wp_'),
+            'prefix_indexes' => false,
+            'strict' => true,
+            'engine' => null,
+            'options' => extension_loaded('pdo_mysql') ? array_filter([
+                PDO::MYSQL_ATTR_SSL_CA => env('DB_WORDPRESS_ATTR_SSL_CA'),
+            ]) : [],
+        ],
+
+        'mysql_wp_local' => [
+            'driver' => env('DB_WP_LOCAL_CONNECTION', 'mysql'),
+            'url' => env('DB_WP_LOCAL_URL'),
+            'host' => env('DB_WP_LOCAL_HOST', '127.0.0.1'),
+            'port' => env('DB_WP_LOCAL_PORT', '3306'),
+            'database' => env('DB_WP_LOCAL_DATABASE', 'covethouse_wp_local'),
+            'username' => env('DB_WP_LOCAL_USERNAME', env('DB_USERNAME', 'root')),
+            'password' => env('DB_WP_LOCAL_PASSWORD', env('DB_PASSWORD', '')),
+            'unix_socket' => env('DB_WP_LOCAL_SOCKET', ''),
+            'charset' => env('DB_WP_LOCAL_CHARSET', 'utf8mb4'),
+            'collation' => env('DB_WP_LOCAL_COLLATION', 'utf8mb4_unicode_ci'),
+            'prefix' => env('DB_WP_LOCAL_PREFIX', 'wp_'),
+            'prefix_indexes' => false,
+            'strict' => true,
+            'engine' => null,
+            'options' => extension_loaded('pdo_mysql') ? array_filter([
+                PDO::MYSQL_ATTR_SSL_CA => env('DB_WP_LOCAL_ATTR_SSL_CA'),
             ]) : [],
         ],
 
@@ -147,7 +187,7 @@ return [
 
         'options' => [
             'cluster' => env('REDIS_CLUSTER', 'redis'),
-            'prefix' => env('REDIS_PREFIX', Str::slug(env('APP_NAME', 'laravel'), '_').'_database_'),
+            'prefix' => env('REDIS_PREFIX', Str::slug(env('APP_NAME', 'laravel'), '_') . '_database_'),
             'persistent' => env('REDIS_PERSISTENT', false),
         ],
 
