@@ -16,7 +16,6 @@ const props = defineProps<{
     latestArticles: BlogArticle[];
     searchResults: BlogPagination | null;
     categories: string[];
-    editorPicks: Array<{ id: number; name: string; slug: string; brand: string | null; image: string }>;
     filters: { search: string; category: string };
 }>();
 
@@ -65,6 +64,6 @@ const blogSchema = computed(() => ({
             </nav>
         </section>
         <BlogLatestArticlesSlider v-if="!isFiltered" :articles="latestArticles" />
-        <BlogEditorsPickGrid v-if="!isFiltered" :products="editorPicks" />
+        <BlogEditorsPickGrid v-if="!isFiltered" />
     </main>
 </template>

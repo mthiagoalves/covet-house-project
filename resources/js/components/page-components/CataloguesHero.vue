@@ -10,6 +10,7 @@ const props = defineProps<{
 }>();
 
 const isBlogVariant = computed(() => props.variant === 'blog');
+const titleElement = computed(() => isBlogVariant.value ? 'p' : 'h1');
 
 const form = useForm({
     first_name: '',
@@ -74,9 +75,9 @@ const heroStyles = computed(() => {
             class="max-w-full w-full mx-auto px-0 pb-5 md:pb-0 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center h-full">
 
             <div class="w-full md:col-span-5 px-4 md:col-start-2 flex flex-col justify-center z-10 order-2 md:order-1">
-                <h1 :class="isBlogVariant ? 'text-base font-bold tracking-[0.04em] md:text-[16px]' : 'text-lg font-light tracking-widest md:text-xl'" class="mb-4 uppercase text-center md:text-left">
+                <component :is="titleElement" :class="isBlogVariant ? 'text-base font-bold tracking-[0.04em] md:text-[16px]' : 'text-lg font-light tracking-widest md:text-xl'" class="mb-4 uppercase text-center md:text-left">
                     {{ $props.title }}
-                </h1>
+                </component>
 
                 <form @submit.prevent="submit" class="space-y-2 w-full">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
@@ -127,8 +128,16 @@ const heroStyles = computed(() => {
             <div
                 class="md:col-span-5 md:col-start-8 justify-center md:justify-end items-center h-full relative order-1 md:order-2 block md:hidden">
                 <picture>
-                    <img :src="`/images/catalogues-and-ebooks/banner-form-top/${props.slug}-banner-top-m.webp`" alt="Inspirations Book"
-                        class="object-contain max-h-full w-auto drop-shadow-2xl" />
+                    <img
+                        :src="`/images/catalogues-and-ebooks/banner-form-top/${props.slug}-banner-top-m.webp`"
+                        :alt="isBlogVariant ? 'The Ultimate Inspirations Design Book by Covet House' : 'Inspirations Book'"
+                        :width="isBlogVariant ? 767 : undefined"
+                        :height="isBlogVariant ? 500 : undefined"
+                        :loading="isBlogVariant ? 'eager' : 'lazy'"
+                        :fetchpriority="isBlogVariant ? 'high' : 'auto'"
+                        decoding="async"
+                        class="object-contain max-h-full w-auto drop-shadow-2xl"
+                    />
                 </picture>
             </div>
         </div>

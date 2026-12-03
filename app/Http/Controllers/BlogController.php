@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\BlogPost;
-use App\Models\Product;
 use App\Support\InspirationHtml;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -37,22 +36,11 @@ class BlogController extends Controller
         $categories = (clone $published)->whereNotNull('category')->where('category', '<>', '')
             ->distinct()->orderBy('category')->pluck('category');
 
-        $editorPicks = Product::query()->select(['id', 'brand_id', 'name', 'slug'])
-            ->with('brand:id,name,slug')->orderBy('name')->limit(12)->get()
-            ->map(fn (Product $product) => [
-                'id' => $product->id,
-                'name' => $product->name,
-                'slug' => $product->slug,
-                'brand' => $product->brand?->name,
-                'image' => "/images/products/thumbnails/{$product->slug}-luxury-piece.webp",
-            ]);
-
         return Inertia::render('blog/Index', [
             'featuredPosts' => $featuredPosts,
             'latestArticles' => $latestArticles,
             'searchResults' => $searchResults,
             'categories' => $categories,
-            'editorPicks' => $editorPicks,
             'filters' => ['search' => $filters['search'] ?? '', 'category' => $filters['category'] ?? ''],
         ]);
     }

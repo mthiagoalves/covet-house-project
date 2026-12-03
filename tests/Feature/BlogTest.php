@@ -29,7 +29,6 @@ class BlogTest extends TestCase
             ->where('featuredPosts.0.id', $featured->id)
             ->has('latestArticles', 12)
             ->missing('latestArticles.0.content')
-            ->has('editorPicks')
             ->has('filters'));
     }
 
