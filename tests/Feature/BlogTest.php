@@ -25,7 +25,7 @@ class BlogTest extends TestCase
 
         $this->get('/blog')->assertOk()->assertInertia(fn (Assert $page) => $page
             ->component('blog/Index')
-            ->has('featuredPosts', 1)
+            ->has('featuredPosts', 12)
             ->where('featuredPosts.0.id', $featured->id)
             ->has('latestArticles', 12)
             ->missing('latestArticles.0.content')

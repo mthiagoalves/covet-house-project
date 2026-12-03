@@ -20,10 +20,18 @@ class BlogController extends Controller
 
         $published = BlogPost::published();
         $featuredPosts = (clone $published)->featured()
-            ->orderBy('featured_order')->orderByDesc('published_at')->limit(6)->get(self::CARD_COLUMNS);
+            ->orderBy('featured_order')->orderByDesc('published_at')->limit(12)->get(self::CARD_COLUMNS);
 
-        if ($featuredPosts->isEmpty()) {
-            $featuredPosts = (clone $published)->latest('published_at')->limit(6)->get(self::CARD_COLUMNS);
+        if ($featuredPosts->count() < 12) {
+            $fallbackPosts = (clone $published)
+                ->whereNotIn('id', $featuredPosts->modelKeys())
+                ->whereNotNull('featured_image')
+                ->where('featured_image', '<>', '')
+                ->latest('published_at')
+                ->limit(12 - $featuredPosts->count())
+                ->get(self::CARD_COLUMNS);
+
+            $featuredPosts = $featuredPosts->concat($fallbackPosts)->values();
         }
 
         $latestArticles = (clone $published)->latest('published_at')->limit(12)->get(self::CARD_COLUMNS);
