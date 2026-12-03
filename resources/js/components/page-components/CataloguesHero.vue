@@ -6,7 +6,10 @@ import { ref, onMounted, onUnmounted, computed } from 'vue';
 const props = defineProps<{
     title: string;
     slug: string;
+    variant?: 'catalogues' | 'blog';
 }>();
+
+const isBlogVariant = computed(() => props.variant === 'blog');
 
 const form = useForm({
     first_name: '',
@@ -61,14 +64,17 @@ const heroStyles = computed(() => {
 </script>
 
 <template>
-    <div class="md:fixed inset-x-0 top-[72px] md:top-[108px] md:h-[410px] text-white flex items-center justify-center z-0 overflow-hidden transition-opacity duration-300 bg-black bg-cover bg-no-repeat bg-center md:bg-[image:var(--bg-desk)]"
-        :style="heroStyles" :class="{ 'opacity-0 pointer-events-none': isHidden }">
+    <div :class="[
+        'w-full text-white flex items-center justify-center overflow-hidden bg-[#1f1f1ffa] bg-cover bg-no-repeat bg-center md:bg-[image:var(--bg-desk)]',
+        isBlogVariant ? 'relative min-h-[380px] md:fixed md:inset-x-0 md:top-0 md:z-0 md:h-[418px]' : 'md:fixed inset-x-0 top-[72px] md:top-[108px] md:h-[410px] z-0 transition-opacity duration-300',
+        { 'opacity-0 pointer-events-none': !isBlogVariant && isHidden },
+    ]" :data-blog-hero="isBlogVariant ? '' : undefined" :style="heroStyles">
 
         <div
             class="max-w-full w-full mx-auto px-0 pb-5 md:pb-0 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center h-full">
 
             <div class="w-full md:col-span-5 px-4 md:col-start-2 flex flex-col justify-center z-10 order-2 md:order-1">
-                <h1 class="text-lg md:text-xl font-light tracking-widest uppercase mb-4 text-center md:text-left">
+                <h1 :class="isBlogVariant ? 'text-base font-bold tracking-[0.04em] md:text-[16px]' : 'text-lg font-light tracking-widest md:text-xl'" class="mb-4 uppercase text-center md:text-left">
                     {{ $props.title }}
                 </h1>
 
