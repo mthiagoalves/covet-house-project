@@ -21,12 +21,16 @@ class BlogTest extends TestCase
     public function test_blog_index_returns_featured_and_lightweight_latest_articles(): void
     {
         BlogPost::factory()->published()->count(15)->create();
-        $featured = BlogPost::factory()->published()->featured()->create(['title' => 'Featured design story']);
+        $featured = BlogPost::factory()->published()->featured()->create([
+            'title' => 'Featured design story',
+            'horizontal_thumbnail' => 'https://www.covethouse.eu/blog/wp-content/uploads/horizontal-hero.webp',
+        ]);
 
         $this->get('/blog')->assertOk()->assertInertia(fn (Assert $page) => $page
             ->component('blog/Index')
             ->has('featuredPosts', 12)
             ->where('featuredPosts.0.id', $featured->id)
+            ->where('featuredPosts.0.horizontal_thumbnail', $featured->horizontal_thumbnail)
             ->has('latestArticles', 12)
             ->missing('latestArticles.0.content')
             ->has('filters'));
@@ -145,8 +149,18 @@ class BlogTest extends TestCase
             'post_title' => 'No Image Story', 'post_excerpt' => 'WordPress article without image', 'post_status' => 'publish',
             'post_name' => 'no-image-story', 'post_type' => 'post', 'post_password' => '', 'guid' => '',
         ]);
+        DB::connection('mysql_external')->table('posts')->insert([
+            'ID' => 500, 'post_date' => '2025-02-01 10:30:00', 'post_content' => '',
+            'post_title' => 'Horizontal Hero', 'post_excerpt' => '', 'post_status' => 'inherit',
+            'post_name' => 'horizontal-hero', 'post_type' => 'attachment', 'post_password' => '',
+            'guid' => 'https://www.covethouse.eu/blog/wp-content/uploads/2025/02/horizontal-hero.webp',
+        ]);
+        DB::connection('mysql_external')->table('postmeta')->insert([
+            ['post_id' => 101, 'meta_key' => 'horizontal_thumbnail', 'meta_value' => '500'],
+            ['post_id' => 500, 'meta_key' => '_wp_attached_file', 'meta_value' => '2025/02/horizontal-hero.webp'],
+        ]);
 
-        $this->assertSame(2, DB::connection('mysql_external')->table('posts')->count());
+        $this->assertSame(2, DB::connection('mysql_external')->table('posts')->where('post_type', 'post')->count());
         $this->assertSame(1, DB::connection('mysql_external')->table('posts')->where('post_name', 'imported-design-story')->count());
         $this->artisan('blog:import-wp', ['--slug' => 'imported-design-story'])
             ->expectsOutputToContain('Imported or updated 1 blog post(s).')->assertExitCode(0);
@@ -156,6 +170,7 @@ class BlogTest extends TestCase
         $this->assertDatabaseCount('blog_posts', 1);
         $post = BlogPost::firstOrFail();
         $this->assertSame('https://www.covethouse.eu/inspirations/wp-content/uploads/inline-cover.webp', $post->featured_image);
+        $this->assertSame('https://www.covethouse.eu/blog/wp-content/uploads/2025/02/horizontal-hero.webp', $post->horizontal_thumbnail);
         $this->assertStringContainsString('<p>Editorial story</p>', $post->content);
         $this->assertStringNotContainsString('[vc_row]', $post->content);
         $this->assertSame(['https://www.covethouse.eu/inspirations/wp-content/uploads/inline-cover.webp'], $post->gallery_images);

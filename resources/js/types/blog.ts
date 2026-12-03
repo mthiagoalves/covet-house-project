@@ -5,6 +5,7 @@ export interface BlogArticle {
     category: string;
     excerpt: string | null;
     featured_image: string;
+    horizontal_thumbnail?: string | null;
     published_at: string | null;
 }
 

@@ -13,7 +13,7 @@ class BlogPost extends Model
     use SoftDeletes;
 
     protected $fillable = [
-        'title', 'slug', 'subtitle', 'category', 'excerpt', 'content', 'featured_image',
+        'title', 'slug', 'subtitle', 'category', 'excerpt', 'content', 'featured_image', 'horizontal_thumbnail',
         'gallery_images', 'tags', 'author_name', 'is_featured', 'featured_order', 'status',
         'published_at', 'meta_title', 'meta_description', 'source', 'wordpress_post_id',
     ];

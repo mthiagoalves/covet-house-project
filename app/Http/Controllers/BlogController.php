@@ -10,6 +10,7 @@ use Inertia\Inertia;
 class BlogController extends Controller
 {
     private const CARD_COLUMNS = ['id', 'title', 'slug', 'category', 'excerpt', 'featured_image', 'published_at'];
+    private const FEATURED_COLUMNS = [...self::CARD_COLUMNS, 'horizontal_thumbnail'];
 
     public function index(Request $request)
     {
@@ -20,7 +21,7 @@ class BlogController extends Controller
 
         $published = BlogPost::published();
         $featuredPosts = (clone $published)->featured()
-            ->orderBy('featured_order')->orderByDesc('published_at')->limit(12)->get(self::CARD_COLUMNS);
+            ->orderBy('featured_order')->orderByDesc('published_at')->limit(12)->get(self::FEATURED_COLUMNS);
 
         if ($featuredPosts->count() < 12) {
             $fallbackPosts = (clone $published)
@@ -29,7 +30,7 @@ class BlogController extends Controller
                 ->where('featured_image', '<>', '')
                 ->latest('published_at')
                 ->limit(12 - $featuredPosts->count())
-                ->get(self::CARD_COLUMNS);
+                ->get(self::FEATURED_COLUMNS);
 
             $featuredPosts = $featuredPosts->concat($fallbackPosts)->values();
         }

@@ -112,10 +112,10 @@ class ImportWordpressBlogPosts extends Command
     {
         $postIds = $posts->pluck('ID')->all();
         $metadata = $connection->table('postmeta')->whereIn('post_id', $postIds)
-            ->whereIn('meta_key', ['_thumbnail_id', '_subtitle', 'subtitle', 'td_subtitle', '_td_post_subtitle', '_yoast_wpseo_title', '_yoast_wpseo_metadesc', 'rank_math_title', 'rank_math_description'])
+            ->whereIn('meta_key', ['_thumbnail_id', 'horizontal_thumbnail', '_subtitle', 'subtitle', 'td_subtitle', '_td_post_subtitle', '_yoast_wpseo_title', '_yoast_wpseo_metadesc', 'rank_math_title', 'rank_math_description'])
             ->get(['post_id', 'meta_key', 'meta_value'])->groupBy('post_id');
 
-        $thumbnailIds = $metadata->flatMap(fn ($rows) => $rows->where('meta_key', '_thumbnail_id')->pluck('meta_value'))
+        $thumbnailIds = $metadata->flatMap(fn ($rows) => $rows->whereIn('meta_key', ['_thumbnail_id', 'horizontal_thumbnail'])->pluck('meta_value'))
             ->filter(fn ($id) => ctype_digit((string) $id))->unique()->values()->all();
         $attachments = $thumbnailIds === [] ? collect() : $connection->table('posts')
             ->whereIn('ID', $thumbnailIds)->where('post_type', 'attachment')
@@ -138,6 +138,11 @@ class ImportWordpressBlogPosts extends Command
             $thumbnailId = $meta->get('_thumbnail_id')?->meta_value;
             $attachment = $thumbnailId ? $attachments->get($thumbnailId) : null;
             $image = $this->resolveImage($attachment?->guid, $attachmentFiles->get($thumbnailId), $post->post_content);
+            $horizontalImage = $this->resolveImageMeta(
+                $meta->get('horizontal_thumbnail')?->meta_value,
+                $attachments,
+                $attachmentFiles,
+            );
             $relatedTerms = $terms->get($post->ID, collect());
             $categories = $relatedTerms->where('taxonomy', 'category')->pluck('name')->values();
             $tags = $relatedTerms->where('taxonomy', 'post_tag')->pluck('name')->values();
@@ -168,6 +173,7 @@ class ImportWordpressBlogPosts extends Command
                 'excerpt' => $excerpt,
                 'content' => InspirationHtml::sanitize($content),
                 'featured_image' => $image,
+                'horizontal_thumbnail' => $horizontalImage,
                 'gallery_images' => array_slice(InspirationHtml::imageUrls($content), 0, 20),
                 'tags' => $tags->merge($categories->skip(1))->unique()->values()->all(),
                 'author_name' => 'Covet House Editorial',
@@ -197,6 +203,38 @@ class ImportWordpressBlogPosts extends Command
         }
 
         return self::FALLBACK_IMAGE;
+    }
+
+    private function resolveImageMeta(?string $value, $attachments, $attachmentFiles): ?string
+    {
+        if (! filled($value)) {
+            return null;
+        }
+
+        $value = trim($value);
+        if (ctype_digit($value)) {
+            $attachmentId = $value;
+            $guid = $attachments->get($attachmentId)?->guid;
+            if (filled($guid) && filter_var($guid, FILTER_VALIDATE_URL)) {
+                return $guid;
+            }
+
+            $attachedFile = $attachmentFiles->get($attachmentId);
+            if (filled($attachedFile)) {
+                return 'https://www.covethouse.eu/blog/wp-content/uploads/'.ltrim($attachedFile, '/');
+            }
+
+            return null;
+        }
+
+        if (str_starts_with($value, '{')) {
+            $image = json_decode($value, true);
+            if (is_array($image)) {
+                return $this->resolveImageMeta($image['url'] ?? $image['ID'] ?? $image['id'] ?? null, $attachments, $attachmentFiles);
+            }
+        }
+
+        return filter_var($value, FILTER_VALIDATE_URL) ? $value : null;
     }
 
     private function cleanContent(string $content): string
