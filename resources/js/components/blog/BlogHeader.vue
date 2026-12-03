@@ -143,7 +143,7 @@ onBeforeUnmount(() => {
                         </div>
                     </div>
                     <input id="blog-header-search" v-model="searchTerm" type="search" placeholder="SEARCH"
-                        class="h-[24px] w-[130px] border border-r-0 border-white/65 bg-black px-3 text-right text-[10px] tracking-[0.16em] text-white placeholder:text-white/80 focus:border-[#d4b577] focus:outline-none w-[130px]" />
+                        class="h-[24px] w-[130px] border border-r-0 border-white/65 bg-black px-3 text-right text-[10px] tracking-[0.16em] text-white placeholder:text-white/80 focus:border-[#d4b577] focus:outline-none" />
                     <button type="submit" aria-label="Search"
                         class="flex h-[24px] w-[24px] items-center justify-center bg-[#a6a6a6] text-black transition-colors hover:bg-[#d4b577]">
                         <Search class="h-3.5 w-3.5" />
