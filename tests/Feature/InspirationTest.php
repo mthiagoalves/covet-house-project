@@ -9,6 +9,8 @@ use App\Models\Product;
 use App\Models\Subcategory;
 use Database\Seeders\InspirationSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
@@ -45,6 +47,22 @@ class InspirationTest extends TestCase
         );
     }
 
+    public function test_index_payload_contains_thumbnails_without_heavy_article_columns(): void
+    {
+        $first = Inspiration::factory()->published()->create(['featured_image' => 'https://www.covethouse.eu/inspirations/wp-content/uploads/story-one.webp']);
+        $second = Inspiration::factory()->published()->create(['featured_image' => '/images/homepage/category-grid/living-rooms.webp']);
+
+        $this->get('/inspirations')->assertOk()->assertInertia(fn (Assert $page) => $page
+            ->has('articles.data', 2)
+            ->where('articles.data.0.featured_image', $second->featured_image)
+            ->where('articles.data.1.featured_image', $first->featured_image)
+            ->missing('articles.data.0.content')
+            ->missing('articles.data.0.content_blocks')
+            ->missing('articles.data.0.gallery_images')
+            ->missing('articles.data.0.tags')
+        );
+    }
+
     public function test_index_search_matches_title_or_excerpt_and_excludes_drafts(): void
     {
         $match = Inspiration::factory()->published()->create(['title' => 'Sculptural dining room', 'excerpt' => 'A warm and elegant space']);
@@ -59,29 +77,129 @@ class InspirationTest extends TestCase
 
     public function test_index_paginates_articles(): void
     {
-        Inspiration::factory()->published()->count(11)->create();
+        Inspiration::factory()->published()->count(25)->create();
 
         $this->get('/inspirations')->assertOk()->assertInertia(fn (Assert $page) => $page
-            ->has('articles.data', 9)
+            ->has('articles.data', 20)
+            ->where('articles.per_page', 20)
+            ->where('articles.total', 25)
+            ->where('articles.current_page', 1)
             ->where('articles.last_page', 2)
         );
 
         $this->get('/inspirations?page=2')->assertOk()->assertInertia(fn (Assert $page) => $page
-            ->has('articles.data', 2)
+            ->has('articles.data', 5)
             ->where('articles.current_page', 2)
+            ->where('articles.per_page', 20)
         );
+    }
+
+    public function test_load_more_pagination_preserves_category_and_search_filters(): void
+    {
+        Inspiration::factory()->published()->count(45)->create([
+            'category' => 'Living Room',
+            'excerpt' => 'Curated spaces with sculptural design details.',
+        ]);
+        Inspiration::factory()->published()->count(2)->create([
+            'category' => 'Bedroom',
+            'excerpt' => 'A quiet bedroom story.',
+        ]);
+
+        $response = $this->get('/inspirations?page=2&category=Living%20Room&search=curated');
+
+        $response->assertOk()->assertInertia(fn (Assert $page) => $page
+            ->component('Inspirations/Index')
+            ->has('articles.data', 20)
+            ->where('articles.current_page', 2)
+            ->where('articles.per_page', 20)
+            ->where('articles.total', 45)
+            ->where('filters.category', 'Living Room')
+            ->where('filters.search', 'curated')
+        );
+
+        $nextPageUrl = data_get($response->viewData('page'), 'props.articles.next_page_url');
+        parse_str((string) parse_url((string) $nextPageUrl, PHP_URL_QUERY), $nextPageQuery);
+
+        $this->assertSame('Living Room', $nextPageQuery['category'] ?? null);
+        $this->assertSame('curated', $nextPageQuery['search'] ?? null);
+        $this->assertSame('3', $nextPageQuery['page'] ?? null);
     }
 
     public function test_index_room_tiles_point_to_existing_image_assets(): void
     {
-        $this->assertFileExists(public_path('images/homepage/category-grid/kids-rooms.jpg'));
-        $this->assertFileExists(public_path('images/homepage/category-grid/master-bedrooms.jpg'));
+        $this->assertFileExists(public_path('images/homepage/category-grid/kids-rooms.webp'));
+        $this->assertFileExists(public_path('images/homepage/category-grid/master-bedrooms.webp'));
 
-        $page = file_get_contents(resource_path('js/pages/Inspirations/Index.vue'));
+        $page = file_get_contents(resource_path('js/components/inspirations/InspirationRoomGrid.vue'));
 
         $this->assertNotFalse($page);
-        $this->assertStringContainsString('/images/homepage/category-grid/kids-rooms.jpg', $page);
-        $this->assertStringContainsString('/images/homepage/category-grid/master-bedrooms.jpg', $page);
+        $this->assertStringContainsString('/images/homepage/category-grid/kids-rooms.webp', $page);
+        $this->assertStringContainsString('/images/homepage/category-grid/master-bedrooms.webp', $page);
+    }
+
+    public function test_import_uses_first_inline_image_when_wordpress_post_has_no_thumbnail_id(): void
+    {
+        config(['database.connections.mysql_external' => [
+            'driver' => 'sqlite',
+            'database' => ':memory:',
+            'prefix' => 'wp_',
+            'foreign_key_constraints' => true,
+        ]]);
+        DB::purge('mysql_external');
+
+        $schema = Schema::connection('mysql_external');
+        $schema->create('posts', function ($table): void {
+            $table->unsignedBigInteger('ID')->primary();
+            $table->dateTime('post_date')->nullable();
+            $table->longText('post_content')->nullable();
+            $table->string('post_title')->default('');
+            $table->text('post_excerpt')->nullable();
+            $table->string('post_status')->default('publish');
+            $table->string('post_name')->default('');
+            $table->string('post_type')->default('post');
+            $table->string('post_password')->default('');
+            $table->text('guid')->nullable();
+        });
+        $schema->create('postmeta', function ($table): void {
+            $table->increments('meta_id');
+            $table->unsignedBigInteger('post_id')->index();
+            $table->string('meta_key')->nullable();
+            $table->longText('meta_value')->nullable();
+        });
+        $schema->create('terms', function ($table): void {
+            $table->unsignedBigInteger('term_id')->primary();
+            $table->string('name');
+        });
+        $schema->create('term_taxonomy', function ($table): void {
+            $table->unsignedBigInteger('term_taxonomy_id')->primary();
+            $table->unsignedBigInteger('term_id');
+            $table->string('taxonomy');
+        });
+        $schema->create('term_relationships', function ($table): void {
+            $table->unsignedBigInteger('object_id');
+            $table->unsignedBigInteger('term_taxonomy_id');
+            $table->integer('term_order')->default(0);
+        });
+
+        DB::connection('mysql_external')->table('posts')->insert([
+            'ID' => 901,
+            'post_date' => '2026-11-20 10:30:00',
+            'post_content' => '<p>Editorial text</p><img src="https://www.covethouse.eu/inspirations/wp-content/uploads/inline-cover.webp" alt="Cover">',
+            'post_title' => 'Inline Cover Test',
+            'post_excerpt' => 'Article without a WordPress thumbnail.',
+            'post_status' => 'publish',
+            'post_name' => 'inline-cover-test',
+            'post_type' => 'post',
+            'post_password' => '',
+            'guid' => '',
+        ]);
+
+        $this->artisan('inspirations:import-wp', ['--slug' => 'inline-cover-test'])->assertExitCode(0);
+
+        $this->assertDatabaseHas('inspirations', [
+            'wordpress_post_id' => 901,
+            'featured_image' => 'https://www.covethouse.eu/inspirations/wp-content/uploads/inline-cover.webp',
+        ]);
     }
 
     public function test_show_renders_published_article_and_up_to_three_related_articles(): void

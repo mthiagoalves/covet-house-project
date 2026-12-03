@@ -28,20 +28,20 @@ class InspirationsJourneyPerformanceSeoTest extends TestCase
 
         $this->get('/inspirations')->assertOk()->assertInertia(fn (Assert $page) => $page
             ->component('Inspirations/Index')
-            ->has('articles.data', 9)
+            ->has('articles.data', 20)
             ->missing('articles.data.0.content')
             ->missing('articles.data.0.content_blocks')
             ->where('articles.current_page', 1)
-            ->where('articles.last_page', 5)
+            ->where('articles.last_page', 2)
         );
 
         $inspirationReads = collect($queries)->filter(fn (string $sql) => str_contains($sql, 'inspirations'))->count();
         $this->assertSame(4, $inspirationReads, 'The index should keep its reads to featured, paginator count, page data and category aggregation.');
 
         $this->get('/inspirations?page=2')->assertOk()->assertInertia(fn (Assert $page) => $page
-            ->has('articles.data', 9)
+            ->has('articles.data', 20)
             ->where('articles.current_page', 2)
-            ->where('articles.last_page', 5)
+            ->where('articles.last_page', 2)
         );
     }
 

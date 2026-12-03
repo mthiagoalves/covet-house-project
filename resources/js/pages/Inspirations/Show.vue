@@ -66,7 +66,6 @@ const realImages = computed(() => [...new Set([
     ...(props.article.content_blocks ?? []).map((block) => block.image ?? ''),
 ].filter((image): image is string => Boolean(image)))]);
 const images = computed(() => realImages.value);
-const imageLoadErrors = ref<Record<string, boolean>>({});
 const galleryModules = [Navigation];
 const galleryBreakpoints = {
     640: { slidesPerView: 2 },
@@ -96,10 +95,6 @@ const schema = computed(() => ({
         ],
     },
 }));
-
-function markImageFailed(image: string): void {
-    imageLoadErrors.value = { ...imageLoadErrors.value, [image]: true };
-}
 
 function openInquiry(context: string, type: 'Catalogue' | 'Inquiry' = 'Inquiry'): void {
     inquiryContext.value = context;
@@ -131,19 +126,13 @@ function displayCategory(category: string): string {
                 class="inspiration-hero-swiper h-[80svh] min-h-[420px] max-h-[960px] w-full bg-[#171614]"
             >
                 <SwiperSlide v-for="(image, index) in images" :key="image" class="h-full overflow-hidden bg-[#f3f2ee]">
-                    <img
-                        v-if="!imageLoadErrors[image]"
+                    <InspirationImage
                         :src="image"
                         :alt="`${article.title} — editorial image ${index + 1}`"
-                        width="840"
-                        height="1060"
                         :loading="index < 3 ? 'eager' : 'lazy'"
                         :fetchpriority="index === 0 ? 'high' : 'auto'"
-                        decoding="async"
                         class="h-full w-full object-cover"
-                        @error="markImageFailed(image)"
                     />
-                    <div v-else class="grid h-full w-full place-items-center bg-[#e8e4dc] text-xs uppercase tracking-[0.2em] text-[#716a60]" role="img" :aria-label="`${article.title} image unavailable`">Covet House</div>
                 </SwiperSlide>
             </Swiper>
         </section>

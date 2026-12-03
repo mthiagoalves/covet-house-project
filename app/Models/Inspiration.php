@@ -79,6 +79,7 @@ class Inspiration extends Model
 
         return $query->where(function (Builder $builder) use ($pattern) {
             $builder->where('title', 'like', $pattern)
+                ->orWhere('subtitle', 'like', $pattern)
                 ->orWhere('excerpt', 'like', $pattern);
         });
     }
