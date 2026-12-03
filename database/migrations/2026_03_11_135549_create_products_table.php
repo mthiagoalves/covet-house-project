@@ -31,6 +31,7 @@ return new class extends Migration
             $table->boolean('is_new')->default(false);
             $table->boolean('has_stock')->default(false);
             $table->boolean('is_best_seller')->default(false);
+            $table->boolean('selected_best_seller')->default(false);
 
             $table->timestamps();
         });

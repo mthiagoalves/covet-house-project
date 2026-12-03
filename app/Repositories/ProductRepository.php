@@ -58,7 +58,7 @@ class ProductRepository
 
     private function fetchAndFormatToBestSellers($query): Collection
     {
-        return $this->fetchAndFormatBase($query->where('is_best_seller', true));
+        return $this->fetchAndFormatBase($query->where('selected_best_seller', true)->orderBy('id', 'DESC'));
     }
 
     private function fetchAndFormatToCategories($query): Collection
